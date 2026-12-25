@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pick a future by its Tuesday | Spartan Agentic AI Studio</title>
-<meta name="description" content="A job title makes you think about how respected the job is and who does it. What you actually live with is an ordinary working day, such as a Tuesday. This agent team writes diaries of a Tuesday in many different jobs, scores them on workday moments you rate, such as a stretch of focused work, and lets you pick a diary before you see any job title.">
+<meta name="description" content="An AI agent team writes diaries of a Tuesday in many different jobs. You rate workday moments and pick a diary before you see any job title.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentic-spartans.github.io/problems/tuesday-jobs/">
+<meta property="og:title" content="Pick a future by its Tuesday | Spartan Agentic AI Studio">
+<meta property="og:description" content="An AI agent team writes diaries of a Tuesday in many different jobs. You rate workday moments and pick a diary before you see any job title.">
+<meta property="og:image" content="https://agentic-spartans.github.io/problems/tuesday-jobs/cartoon.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="An open diary on a desk seen from above, with a garden trowel, a wrench, a stick of chalk and a cup of coffee around it.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#18453B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2318453B'/%3E%3Crect x='3' y='3' width='10' height='3' fill='%23fff'/%3E%3Crect x='3' y='8' width='2' height='5' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,27 +23,28 @@
 <script defer src="https://stats-tsmlab.vercel.app/t.js" data-site="agentic-spartans"></script>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <header class="hero">
   <div class="wrap">
-    <p class="crumbs"><a href="../../">Spartan Agentic AI Studio</a><span>/</span><a href="../">Problems</a></p>
+    <p class="crumbs"><a href="../../">Spartan Agentic AI Studio</a> <span class="nw"><span aria-hidden="true">&rsaquo;</span><a href="../../course/">The course</a></span> <span class="nw"><span aria-hidden="true">&rsaquo;</span><a href="../">Problems</a></span></p>
     <div class="hero-grid">
       <div>
         <h1>Pick a future by its Tuesday</h1>
         <p class="meta">Contributed by Spartan Agentic AI Studio, Michigan State University.</p>
         <div class="actions"><a class="button" href="team.zip" download="tuesday-jobs-team.zip">Download the team (ZIP)</a></div>
       </div>
-      <img class="cartoon" src="cartoon.png" width="1536" height="1024" alt="An open diary on a desk seen from above, with a garden trowel, a wrench, a stick of chalk and a cup of coffee around it.">
+      <img class="cartoon" src="cartoon.jpg" width="1536" height="1024" alt="An open diary on a desk seen from above, with a garden trowel, a wrench, a stick of chalk and a cup of coffee around it.">
     </div>
   </div>
 </header>
 
-<main>
+<main id="content" tabindex="-1">
   <div class="brief wrap">
 <p class="course-note">Words with a dotted underline, like <span class="course-term">agent team</span>, are explained in <a href="https://agentic-spartans.github.io/course/#video-1">videos 1 to 3</a>.</p>
 <section>
 <h2>The problem</h2>
 <p>A job title makes you think about how respected the job is and who does it. What you actually live with is an ordinary working day, such as a Tuesday. This <span class="course-term">agent team</span> writes diaries of a Tuesday in many different jobs, scores them on workday moments you rate, such as a stretch of focused work, and lets you pick a diary before you see any job title.</p>
-<figure><img src="sketch.png" width="1350" height="900" alt="The eight boxes show the steps of a run in order; the orange box is the verifier&#x27;s check."><figcaption>The eight boxes show the steps of a run in order; the orange box is the <span class="course-term">verifier</span>&#x27;s check.</figcaption></figure>
+<figure><img src="sketch.png" width="1350" height="900" alt="Flow chart of the eight steps of a run" loading="lazy"><figcaption>The eight boxes show the steps of a run in order; the orange box is the <span class="course-term">verifier</span>&#x27;s check.</figcaption></figure>
 </section>
 <section>
 <h2>What we want to find out</h2>
@@ -46,16 +56,16 @@
 </section>
 <section>
 <h2>What the agent team does</h2>
-<figure><img src="team.png" width="1536" height="1024" alt="The orchestrator guides the planner, diary writers, moment scorers, verifier and report writer. You approve the plan, rate moments and pick a diary; work that fails the verifier&#x27;s checks goes back to the orchestrator."><figcaption>The <span class="course-term">orchestrator</span> guides the <span class="course-term">planner</span>, diary writers, moment scorers, <span class="course-term">verifier</span> and report writer. You approve the <span class="course-term">plan</span>, rate moments and pick a diary; work that fails the <span class="course-term">verifier</span>&#x27;s checks goes back to the <span class="course-term">orchestrator</span>.</figcaption></figure>
-<p>The <span class="course-term">orchestrator</span> is the <span class="course-term">agent</span> you talk to, and it gives every other <span class="course-term">agent</span> one task.</p>
+<figure><img src="team.jpg" width="1536" height="1024" alt="Diagram of the agent team" loading="lazy"><figcaption>The <span class="course-term">orchestrator</span> guides the <span class="course-term">planner</span>, diary writers, moment scorers, verifier and report writer. You approve the <span class="course-term">plan</span>, rate moments and pick a diary; work that fails the verifier&#x27;s checks goes back to the orchestrator.</figcaption></figure>
+<p>The orchestrator is the <span class="course-term">agent</span> you talk to, and it gives every other agent one task.</p>
 <ul>
-<li>Step 1: The <span class="course-term">planner</span> writes the <span class="course-term">plan</span>, lists 10 workday moments, and picks 50 jobs whose workday has at least one of these moments. Each job gets a label, such as J13, so the team can show you its diary without naming the job.</li>
-<li>Step 2: You approve the <span class="course-term">plan</span> or ask for changes, then rate each moment from 1 (dislike) to 5 (favorite) without seeing the jobs.</li>
+<li>Step 1: The planner writes the plan, lists 10 workday moments, and picks 50 jobs whose workday has at least one of these moments. Each job gets a label, such as J13, so the team can show you its diary without naming the job.</li>
+<li>Step 2: You approve the plan or ask for changes, then rate each moment from 1 (dislike) to 5 (favorite) without seeing the jobs.</li>
 <li>Step 3: Diary writers work at the same time. For each job, they write a diary of an ordinary Tuesday, about 150 words long, that never names the job.</li>
 <li>Step 4: Moment scorers also work at the same time, and they do not see the job names. They score how clearly each moment shows up in each diary, from 0 (not there) to 5 (clearly there). For each score, they include a line copied word for word from the diary.</li>
-<li>Step 5: The <span class="course-term">verifier</span> makes three checks: job names stay hidden, quotes match word for word, and most moments appear. The team redoes failed work before you see any diary.</li>
+<li>Step 5: The verifier makes three checks: job names stay hidden, quotes match word for word, and most moments appear. The team redoes failed work before you see any diary.</li>
 <li>Step 6: The team ranks the diaries by how well their moments match your ratings. You read the top ones, shown only by label, and pick the Tuesday you like best.</li>
-<li>Step 7: Only now does the <span class="course-term">orchestrator</span> tell you the job behind the diary you picked.</li>
+<li>Step 7: Only now does the orchestrator tell you the job behind the diary you picked.</li>
 <li>Step 8: The <span class="course-term">report writer</span> writes a Word report on the task, checks, results and team process. You then add your own judgment of the result to the report.</li>
 </ul>
 </section>
@@ -83,7 +93,7 @@
 <section>
 <h2>What the team found</h2>
 <p>Our sample run, with 5 moments and 25 jobs, met only one of the task's three original checks, so read our tester's pick as a demonstration, not a checked result. The check it met is the one on moments: every moment appeared in at least one diary.</p>
-<p>The other two checks failed, and the <span class="course-term">verifier</span> caught both problems. In an early round, a moment scorer worked from a diary that still held its job title, so the team repeated the scoring. While looking into this, our tester also saw the diary lines that held job titles, before picking a diary. Later, one copied quote did not match its diary word for word. The team corrected it, but our tester chose not to have the correction checked.</p>
+<p>The other two checks failed, and the verifier caught both problems. In an early round, a moment scorer worked from a diary that still held its job title, so the team repeated the scoring. While looking into this, our tester also saw the diary lines that held job titles, before picking a diary. Later, one copied quote did not match its diary word for word. The team corrected it, but our tester chose not to have the correction checked.</p>
 <ul>
 <li>Of the five moments, focused work mattered most to our tester, who rated it 5 out of 5.</li>
 <li>Our tester picked the diary labeled J13, which ranked fourth of 25, behind three diaries that shared the top score.</li>
@@ -93,7 +103,7 @@
   </div>
   <section class="get on-paper" aria-label="Download">
     <div class="wrap">
-      <p><b>Try it yourself.</b> The download holds the problem, the list of what a good answer must show and the <span class="course-term">agent team</span>. Unzip it into your Studio folder, open the unzipped folder in <a href="https://agentic-spartans.github.io/course/">OpenCode</a> as in <a href="https://agentic-spartans.github.io/course/#video-2">video 2</a>, and type <code>/do Read task.md.</code> to start a run. On Windows, extract the zip into Studio with <a href="https://agentic-spartans.github.io/course/windows/#A5-3">section A5, steps 3 to 8</a> of the walkthrough, then open the folder <code>Studio\tuesday-jobs-team</code> as in <a href="https://agentic-spartans.github.io/course/windows/#A7">section A7</a>. When the team shows its plan, type Approve to start the work, or say what to change.</p>
+      <p><b>Try it yourself.</b> The download holds the problem, the list of what a good answer must show and the agent team. Unzip it into your Studio folder, open the unzipped folder in <a href="https://agentic-spartans.github.io/course/">OpenCode</a> as in <a href="https://agentic-spartans.github.io/course/#video-2">video 2</a>, and type <code>/do Read task.md.</code> to start a run. On Windows, extract the zip into Studio with <a href="https://agentic-spartans.github.io/course/windows/#A5-3">section A5, steps 3 to 8</a> of the walkthrough, then open the folder <code>Studio\tuesday-jobs-team</code> as in <a href="https://agentic-spartans.github.io/course/windows/#A7">section A7</a>. When the team shows its plan, type Approve to start the work, or say what to change.</p>
       <a class="button" href="team.zip" download="tuesday-jobs-team.zip">Download the team (ZIP)</a>
     </div>
   </section>
@@ -106,6 +116,7 @@
 
 <footer>
   <div class="wrap">
+    <div class="onward"><a class="button" href="../">Example problems and teams</a><a class="button" href="../../course/">The course</a></div>
     <p class="sponsor"><a href="https://ai.msu.edu/ai-ready">An AI-Ready Spartans project, Michigan State University</a></p>
   </div>
 </footer>

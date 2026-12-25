@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A water skier on a turn | Spartan Agentic AI Studio</title>
-<meta name="description" content="A boat tows a skier on one ski around a circle at constant speed; in the steady state we model, the skier follows at the same angular rate on a wider circle and so moves faster than the boat. The agent team writes a Python script that takes boat speed v_b, boat path radius R_b about a fixed center O, rope length L, and skier mass m, and uses rope geometry and Newton&#x27;s second law with quadratic drag D. It solves for the skier&#x27;s path radius R_s, lag angle δ behind the boat, speed v_s, normal acceleration a_N, and rope tension T; the skier planes if the ski&#x27;s lift capacity is at least the skier&#x27;s weight and sinks otherwise.">
+<meta name="description" content="An AI agent team computes how a water skier follows a boat around a turn: the skier&#x27;s speed, the rope tension, and when the skier sinks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentic-spartans.github.io/problems/water-skier/">
+<meta property="og:title" content="A water skier on a turn | Spartan Agentic AI Studio">
+<meta property="og:description" content="An AI agent team computes how a water skier follows a boat around a turn: the skier&#x27;s speed, the rope tension, and when the skier sinks.">
+<meta property="og:image" content="https://agentic-spartans.github.io/problems/water-skier/cartoon.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="A motorboat seen from above turns left on a lake and pulls a water skier on one ski by a long rope; the skier swings out wide behind the boat.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#18453B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2318453B'/%3E%3Crect x='3' y='3' width='10' height='3' fill='%23fff'/%3E%3Crect x='3' y='8' width='2' height='5' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,27 +23,28 @@
 <script defer src="https://stats-tsmlab.vercel.app/t.js" data-site="agentic-spartans"></script>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <header class="hero">
   <div class="wrap">
-    <p class="crumbs"><a href="../../">Spartan Agentic AI Studio</a><span>/</span><a href="../">Problems</a></p>
+    <p class="crumbs"><a href="../../">Spartan Agentic AI Studio</a> <span class="nw"><span aria-hidden="true">&rsaquo;</span><a href="../../course/">The course</a></span> <span class="nw"><span aria-hidden="true">&rsaquo;</span><a href="../">Problems</a></span></p>
     <div class="hero-grid">
       <div>
         <h1>A water skier on a turn</h1>
         <p class="meta">Contributed by Tamara Reid Bush, Mechanical Engineering, Michigan State University.</p>
         <div class="actions"><a class="button" href="team.zip" download="water-skier-team.zip">Download the team (ZIP)</a></div>
       </div>
-      <img class="cartoon" src="cartoon.png" width="1536" height="1024" alt="A motorboat seen from above turns left on a lake and pulls a water skier on one ski by a long rope; the skier swings out wide behind the boat.">
+      <img class="cartoon" src="cartoon.jpg" width="1536" height="1024" alt="A motorboat seen from above turns left on a lake and pulls a water skier on one ski by a long rope; the skier swings out wide behind the boat.">
     </div>
   </div>
 </header>
 
-<main>
+<main id="content" tabindex="-1">
   <div class="brief wrap">
 <p class="course-note">Words with a dotted underline, like <span class="course-term">agent team</span>, are explained in <a href="https://agentic-spartans.github.io/course/#video-1">videos 1 to 3</a>.</p>
 <section>
 <h2>The problem</h2>
 <p>A boat tows a skier on one ski around a circle at constant speed; in the steady state we model, the skier follows at the same angular rate on a wider circle and so moves faster than the boat. The <span class="course-term">agent team</span> writes a Python script that takes boat speed v_b, boat path radius R_b about a fixed center O, rope length L, and skier mass m, and uses rope geometry and Newton's second law with quadratic drag D. It solves for the skier's path radius R_s, lag angle δ behind the boat, speed v_s, normal acceleration a_N, and rope tension T; the skier planes if the ski's lift capacity is at least the skier's weight and sinks otherwise.</p>
-<figure><img src="sketch.png" width="1350" height="900" alt="Top view: boat and skier circle the center O at radii R_b and R_s with speeds v_b and v_s. The skier lags by angle δ on a rope of length L; T is rope tension, D drag, and a_N normal acceleration."><figcaption>Top view: boat and skier circle the center O at radii R_b and R_s with speeds v_b and v_s. The skier lags by angle δ on a rope of length L; T is rope tension, D drag, and a_N normal acceleration.</figcaption></figure>
+<figure><img src="sketch.png" width="1350" height="900" alt="Top view of the boat, the rope and the skier on their circles" loading="lazy"><figcaption>Top view: boat and skier circle the center O at radii R_b and R_s with speeds v_b and v_s. The skier lags by angle δ on a rope of length L; T is rope tension, D drag, and a_N normal acceleration.</figcaption></figure>
 </section>
 <section>
 <h2>What we want to find out</h2>
@@ -48,8 +58,8 @@
 </section>
 <section>
 <h2>What the agent team does</h2>
-<figure><img src="team.png" width="1536" height="1024" alt="Each box is an agent, an AI program with one job; arrows show the order of the work. The reviewer and verifier send problems back to the implementer."><figcaption>Each box is an <span class="course-term">agent</span>, an AI program with one job; arrows show the order of the work. The <span class="course-term">reviewer</span> and <span class="course-term">verifier</span> send problems back to the <span class="course-term">implementer</span>.</figcaption></figure>
-<p>You talk to the <span class="course-term">orchestrator</span> and approve the <span class="course-term">plan</span> from the <span class="course-term">planner</span> before the <span class="course-term">implementer</span> starts. The <span class="course-term">implementer</span> writes the Python script that produces the table, two figures, and an interactive dashboard. The team also writes a short summary, and the <span class="course-term">report writer</span> writes a Word report.</p>
+<figure><img src="team.jpg" width="1536" height="1024" alt="Diagram of the agent team" loading="lazy"><figcaption>Each box is an <span class="course-term">agent</span>, an AI program with one job; arrows show the order of the work. The <span class="course-term">reviewer</span> and <span class="course-term">verifier</span> send problems back to the <span class="course-term">implementer</span>.</figcaption></figure>
+<p>You talk to the <span class="course-term">orchestrator</span> and approve the <span class="course-term">plan</span> from the <span class="course-term">planner</span> before the implementer starts. The implementer writes the Python script that produces the table, two figures, and an interactive dashboard. The team also writes a short summary, and the <span class="course-term">report writer</span> writes a Word report.</p>
 </section>
 <section>
 <h2>What the formulas assume</h2>
@@ -67,14 +77,14 @@
 <section>
 <h2>What a good answer looks like</h2>
 <ul>
-<li>The <span class="course-term">verifier</span> recomputes every table and dashboard value independently and compares the zero-drag case (k = 0) with the hand-derived solution. Values must agree within 0.5% relative, or within 0.01 absolute for table and zero-drag reference values below 1, and the planing status must match.</li>
+<li>The verifier recomputes every table and dashboard value independently and compares the zero-drag case (k = 0) with the hand-derived solution. Values must agree within 0.5% relative, or within 0.01 absolute for table and zero-drag reference values below 1, and the planing status must match.</li>
 <li>The figures and dashboard must plot the computed data and answer each question; the dashboard must work offline on a phone in plain words with written-out units.</li>
 <li>The summary must answer each question with table values, state the sinking condition and the model's assumptions, and end by naming the AI model and the data used.</li>
 </ul>
 </section>
 <section>
 <h2>What the team found</h2>
-<p>Our sample run passed all of the <span class="course-term">verifier</span>'s checks, and our own later check confirmed every answer.</p>
+<p>Our sample run passed all of the verifier's checks, and our own later check confirmed every answer.</p>
 <p>In the baseline case (boat speed 14 m/s, boat path radius 40 m, rope length 18 m, skier mass 80 kg), the skier trails the boat by δ = 20.4° on a circle of radius R_s = 48.9 m, with v_s = 17.1 m/s, a_N = 5.99 m/s², and T = 757 N. Each sweep below varies one input from this case.</p>
 <ul>
 <li>Raising v_b from 4 to 20 m/s increases v_s proportionally (4.9 to 24.4 m/s), while a_N and T grow as v_b² (T from 62 to 1,540 N). Of the tested boat speeds, 4 and 6 m/s leave v_s below the minimum planing speed v_min = 8.9 m/s, so the skier sinks; from 8 m/s up, the skier planes.</li>
@@ -83,17 +93,18 @@
 <li>Raising m from 50 to 110 kg increases v_s (15.9 to 17.9 m/s), a_N, T (577 to 944 N), and the minimum planing speed (7.0 to 10.4 m/s). Because drag at fixed speed is mass-independent while heavier skiers need more centripetal force, δ shrinks and R_s grows.</li>
 <li>The skier sinks when lift capacity c_L v_s² is below weight m g, that is, when v_s is below v_min = sqrt(m g / c_L). Every case in the R_b, L, and m sweeps stays above v_min.</li>
 </ul>
-<figure><img src="sample_1.png" width="750" height="2070" alt="Top views of the baseline case (&quot;Starting case&quot;), the 10 m rope, and the 25 m boat path radius: the short rope gives the lowest skier speed and rope tension, the tight turn the highest."><figcaption>Top views of the baseline case (&quot;Starting case&quot;), the 10 m rope, and the 25 m boat path radius: the short rope gives the lowest skier speed and rope tension, the tight turn the highest.</figcaption></figure>
+<figure><img class="chart" src="sample_1.png" width="750" height="2070" alt="Three top views of the circles of the boat and the skier" loading="lazy"><figcaption>Top views of the baseline case (&quot;Starting case&quot;), the 10 m rope, and the 25 m boat path radius: the short rope gives the lowest skier speed and rope tension, the tight turn the highest.</figcaption></figure>
 
-<figure><img src="sample_2.png" width="750" height="2700" alt="Normal acceleration (&quot;Acceleration toward the center&quot;) and rope tension (&quot;Rope pull&quot;) rise with boat speed, rope length, and skier mass and fall with boat path radius; red crosses mark the boat speeds at which the skier sinks."><figcaption>Normal acceleration (&quot;Acceleration toward the center&quot;) and rope tension (&quot;Rope pull&quot;) rise with boat speed, rope length, and skier mass and fall with boat path radius; red crosses mark the boat speeds at which the skier sinks.</figcaption></figure>
+<figure><img class="chart" src="sample_2.png" width="750" height="2700" alt="Eight charts of acceleration toward the center and rope pull" loading="lazy"><figcaption>Normal acceleration (&quot;Acceleration toward the center&quot;) and rope tension (&quot;Rope pull&quot;) rise with boat speed, rope length, and skier mass and fall with boat path radius; red crosses mark the boat speeds at which the skier sinks.</figcaption></figure>
 <p>Below is the interactive dashboard from our sample <span class="course-term">run</span>.</p>
+<p class="open-dash on-paper"><a class="button" href="dashboard.html">Open the interactive dashboard</a></p>
 <div class="embed"><iframe src="dashboard.html" title="Interactive sample from the sample run" loading="lazy" sandbox="allow-scripts allow-downloads"></iframe></div>
 <p class="try">Change the inputs and watch the results change. It needs no internet once loaded.</p>
 </section>
   </div>
   <section class="get on-paper" aria-label="Download">
     <div class="wrap">
-      <p><b>Try it yourself.</b> The download holds the problem, the list of what a good answer must show and the <span class="course-term">agent team</span>. Unzip it into your Studio folder, open the unzipped folder in <a href="https://agentic-spartans.github.io/course/">OpenCode</a> as in <a href="https://agentic-spartans.github.io/course/#video-2">video 2</a>, and type <code>/do</code> to start a run. On Windows, extract the zip into Studio with <a href="https://agentic-spartans.github.io/course/windows/#A5-3">section A5, steps 3 to 8</a> of the walkthrough, then open the folder <code>Studio\water-skier-team</code> as in <a href="https://agentic-spartans.github.io/course/windows/#A7">section A7</a>. When the team shows its plan, type Approve to start the work, or say what to change.</p>
+      <p><b>Try it yourself.</b> The download holds the problem, the list of what a good answer must show and the agent team. Unzip it into your Studio folder, open the unzipped folder in <a href="https://agentic-spartans.github.io/course/">OpenCode</a> as in <a href="https://agentic-spartans.github.io/course/#video-2">video 2</a>, and type <code>/do</code> to start a run. On Windows, extract the zip into Studio with <a href="https://agentic-spartans.github.io/course/windows/#A5-3">section A5, steps 3 to 8</a> of the walkthrough, then open the folder <code>Studio\water-skier-team</code> as in <a href="https://agentic-spartans.github.io/course/windows/#A7">section A7</a>. When the team shows its plan, type Approve to start the work, or say what to change.</p>
       <a class="button" href="team.zip" download="water-skier-team.zip">Download the team (ZIP)</a>
     </div>
   </section>
@@ -106,6 +117,7 @@
 
 <footer>
   <div class="wrap">
+    <div class="onward"><a class="button" href="../">Example problems and teams</a><a class="button" href="../../course/">The course</a></div>
     <p class="sponsor"><a href="https://ai.msu.edu/ai-ready">An AI-Ready Spartans project, Michigan State University</a></p>
   </div>
 </footer>

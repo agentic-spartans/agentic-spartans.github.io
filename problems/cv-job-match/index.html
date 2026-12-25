@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Match a CV to job ads | Spartan Agentic AI Studio</title>
-<meta name="description" content="This agent team compares a CV (résumé) with 1,362 US government job ads saved on October 20, 2026. The download includes a made-up CV and job choices (job type, place, pay), so a run works without your own. It also holds eight made-up practice ads to try the method and three made-up test ads whose right answers we know.">
+<meta name="description" content="An AI agent team compares a CV with 1,362 US government job ads and lists up to five of the best-matching jobs, with what each one requires.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentic-spartans.github.io/problems/cv-job-match/">
+<meta property="og:title" content="Match a CV to job ads | Spartan Agentic AI Studio">
+<meta property="og:description" content="An AI agent team compares a CV with 1,362 US government job ads and lists up to five of the best-matching jobs, with what each one requires.">
+<meta property="og:image" content="https://agentic-spartans.github.io/problems/cv-job-match/cartoon.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="A desk seen from above with a CV on the left, a fan of printed job ads on the right and a pencil between them.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#18453B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2318453B'/%3E%3Crect x='3' y='3' width='10' height='3' fill='%23fff'/%3E%3Crect x='3' y='8' width='2' height='5' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,27 +23,28 @@
 <script defer src="https://stats-tsmlab.vercel.app/t.js" data-site="agentic-spartans"></script>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <header class="hero">
   <div class="wrap">
-    <p class="crumbs"><a href="../../">Spartan Agentic AI Studio</a><span>/</span><a href="../">Problems</a></p>
+    <p class="crumbs"><a href="../../">Spartan Agentic AI Studio</a> <span class="nw"><span aria-hidden="true">&rsaquo;</span><a href="../../course/">The course</a></span> <span class="nw"><span aria-hidden="true">&rsaquo;</span><a href="../">Problems</a></span></p>
     <div class="hero-grid">
       <div>
         <h1>Match a CV to job ads</h1>
         <p class="meta">Contributed by Spartan Agentic AI Studio, Michigan State University.</p>
         <div class="actions"><a class="button" href="team.zip" download="cv-job-match-team.zip">Download the team (ZIP)</a></div>
       </div>
-      <img class="cartoon" src="cartoon.png" width="1536" height="1024" alt="A desk seen from above with a CV on the left, a fan of printed job ads on the right and a pencil between them.">
+      <img class="cartoon" src="cartoon.jpg" width="1536" height="1024" alt="A desk seen from above with a CV on the left, a fan of printed job ads on the right and a pencil between them.">
     </div>
   </div>
 </header>
 
-<main>
+<main id="content" tabindex="-1">
   <div class="brief wrap">
 <p class="course-note">Words with a dotted underline, like <span class="course-term">agent team</span>, are explained in <a href="https://agentic-spartans.github.io/course/#video-1">videos 1 to 3</a>.</p>
 <section>
 <h2>The problem</h2>
 <p>This <span class="course-term">agent team</span> compares a CV (résumé) with 1,362 US government job ads saved on October 20, 2026. The download includes a made-up CV and job choices (job type, place, pay), so a run works without your own. It also holds eight made-up practice ads to try the method and three made-up test ads whose right answers we know.</p>
-<figure><img src="sketch.png" width="1350" height="900" alt="Eleven boxes match the steps in &quot;What the agent team does&quot;; orange marks the checks."><figcaption>Eleven boxes match the steps in &quot;What the agent team does&quot;; orange marks the checks.</figcaption></figure>
+<figure><img src="sketch.png" width="1350" height="900" alt="Flow chart of the eleven steps of a run" loading="lazy"><figcaption>Eleven boxes match the steps in &quot;What the agent team does&quot;; orange marks the checks.</figcaption></figure>
 </section>
 <section>
 <h2>What we want to find out</h2>
@@ -47,20 +57,20 @@
 </section>
 <section>
 <h2>What the agent team does</h2>
-<figure><img src="team.png" width="1536" height="1024" alt="You approve the planner&#x27;s plan. The reviewer and verifier send problems back to the implementer, and the report writer sends you the report."><figcaption>You approve the <span class="course-term">planner</span>&#x27;s <span class="course-term">plan</span>. The <span class="course-term">reviewer</span> and <span class="course-term">verifier</span> send problems back to the <span class="course-term">implementer</span>, and the <span class="course-term">report writer</span> sends you the report.</figcaption></figure>
+<figure><img src="team.jpg" width="1536" height="1024" alt="Diagram of the agent team" loading="lazy"><figcaption>You approve the <span class="course-term">planner</span>&#x27;s <span class="course-term">plan</span>. The <span class="course-term">reviewer</span> and <span class="course-term">verifier</span> send problems back to the <span class="course-term">implementer</span>, and the <span class="course-term">report writer</span> sends you the report.</figcaption></figure>
 <p>You talk to the <span class="course-term">orchestrator</span>, the <span class="course-term">agent</span> that guides these steps.</p>
 <ul>
-<li>Step 1: The <span class="course-term">planner</span> writes a <span class="course-term">plan</span>; nothing runs until you approve it.</li>
-<li>Step 2: The <span class="course-term">implementer</span> picks six to ten relevant abilities the CV names, with an exact quote for each.</li>
-<li>Step 3: The <span class="course-term">implementer</span> writes a program that sorts the ads by your choices. An ad that breaks one is ruled out. Otherwise, an ad that leaves one unanswered needs a closer look.</li>
+<li>Step 1: The planner writes a plan; nothing runs until you approve it.</li>
+<li>Step 2: The implementer picks six to ten relevant abilities the CV names, with an exact quote for each.</li>
+<li>Step 3: The implementer writes a program that sorts the ads by your choices. An ad that breaks one is ruled out. Otherwise, an ad that leaves one unanswered needs a closer look.</li>
 <li>Step 4: The program scores the remaining ads by the percentage of the chosen abilities each one mentions, so two of eight gives 25 percent.</li>
 <li>Step 5: It counts ads with the same title and employer as one job, using the best-scoring ad for each. It lists up to five real jobs, highest score first; tied jobs are listed by ad number, lowest first.</li>
-<li>Step 6: For each job, the <span class="course-term">implementer</span> quotes what the ad requires and adds a caution on what the CV does not show. For the top job, it suggests up to three honest edits or says why none help.</li>
+<li>Step 6: For each job, the implementer quotes what the ad requires and adds a caution on what the CV does not show. For the top job, it suggests up to three honest edits or says why none help.</li>
 <li>Step 7: For this check, the program also sorts the three test ads and scores those not ruled out. It uses two abilities set in advance for the test ads (Adobe InDesign and Figma), not taken from your CV.</li>
-<li>Step 8: The <span class="course-term">implementer</span> summarizes answers to all four questions.</li>
-<li>Step 9: The <span class="course-term">reviewer</span> checks everything, and the <span class="course-term">implementer</span> fixes any problems.</li>
-<li>Step 10: The <span class="course-term">verifier</span> repeats the sorting and scoring independently and sends any difference back to the <span class="course-term">implementer</span>.</li>
-<li>Step 11: The <span class="course-term">report writer</span> writes your Word report and states whether the work passed the <span class="course-term">verifier</span>'s checks.</li>
+<li>Step 8: The implementer summarizes answers to all four questions.</li>
+<li>Step 9: The reviewer checks everything, and the implementer fixes any problems.</li>
+<li>Step 10: The verifier repeats the sorting and scoring independently and sends any difference back to the implementer.</li>
+<li>Step 11: The report writer writes your Word report and states whether the work passed the verifier's checks.</li>
 </ul>
 </section>
 <section>
@@ -79,15 +89,15 @@
 <section>
 <h2>What a good answer looks like</h2>
 <ul>
-<li>The <span class="course-term">verifier</span> works out the right sorting and scores for the test ads itself, and the team's must match. It also removes one ability from a copy of a scored test ad, and the score must drop to what it worked out itself. A test ad that requires a certificate the CV lacks must keep its caution even at 100 percent.</li>
-<li>The <span class="course-term">verifier</span>'s own sorting, scores and list of real jobs match the team's. Ruled-out ads stay unscored, and abilities match CV lines. If fewer than five real jobs are left after sorting and grouping, the summary says so and adds no made-up ones.</li>
+<li>The verifier works out the right sorting and scores for the test ads itself, and the team's must match. It also removes one ability from a copy of a scored test ad, and the score must drop to what it worked out itself. A test ad that requires a certificate the CV lacks must keep its caution even at 100 percent.</li>
+<li>The verifier's own sorting, scores and list of real jobs match the team's. Ruled-out ads stay unscored, and abilities match CV lines. If fewer than five real jobs are left after sorting and grouping, the summary says so and adds no made-up ones.</li>
 <li>Quotes match word for word, a job is never called a fit just because its ad uses the CV's words, and an edit only rewords what the CV already says.</li>
 <li>The summary answers all four questions and keeps real, practice and test ads apart. It names the ads' source, gives the date they were collected, and says AI wrote it.</li>
 </ul>
 </section>
 <section>
 <h2>What the team found</h2>
-<p>Our sample run passed all of the <span class="course-term">verifier</span>'s checks. It used the CV of a made-up studio art student who wants a summer design or photography internship in Michigan, Chicago or London, or remote from the US or UK.</p>
+<p>Our sample run passed all of the verifier's checks. It used the CV of a made-up studio art student who wants a summer design or photography internship in Michigan, Chicago or London, or remote from the US or UK.</p>
 <ul>
 <li>No real ad met all the choices: 70 needed a closer look because the saved ads do not say whether the work is in person, hybrid or remote, and 1,292 were ruled out, mostly because they are not internships.</li>
 <li>All 70 ads scored 0 because they mention none of the eight abilities the team picked from the CV. The five listed are the tied jobs with the lowest ad numbers, so they are not recommendations. The five are a prevention specialist, an information technology specialist, a logistics management specialist, a social services assistant and a radiologic technologist. All are outside design and ask for qualifications the CV does not show.</li>
@@ -98,7 +108,7 @@
   </div>
   <section class="get on-paper" aria-label="Download">
     <div class="wrap">
-      <p><b>Try it yourself.</b> The download holds the problem, the list of what a good answer must show and the <span class="course-term">agent team</span>. Unzip it into your Studio folder, open the unzipped folder in <a href="https://agentic-spartans.github.io/course/">OpenCode</a> as in <a href="https://agentic-spartans.github.io/course/#video-2">video 2</a>, and type <code>/do</code> to start a run. On Windows, extract the zip into Studio with <a href="https://agentic-spartans.github.io/course/windows/#A5-3">section A5, steps 3 to 8</a> of the walkthrough, then open the folder <code>Studio\cv-job-match-team</code> as in <a href="https://agentic-spartans.github.io/course/windows/#A7">section A7</a>. When the team shows its plan, type Approve to start the work, or say what to change.</p>
+      <p><b>Try it yourself.</b> The download holds the problem, the list of what a good answer must show and the agent team. Unzip it into your Studio folder, open the unzipped folder in <a href="https://agentic-spartans.github.io/course/">OpenCode</a> as in <a href="https://agentic-spartans.github.io/course/#video-2">video 2</a>, and type <code>/do</code> to start a run. On Windows, extract the zip into Studio with <a href="https://agentic-spartans.github.io/course/windows/#A5-3">section A5, steps 3 to 8</a> of the walkthrough, then open the folder <code>Studio\cv-job-match-team</code> as in <a href="https://agentic-spartans.github.io/course/windows/#A7">section A7</a>. When the team shows its plan, type Approve to start the work, or say what to change.</p>
       <a class="button" href="team.zip" download="cv-job-match-team.zip">Download the team (ZIP)</a>
     </div>
   </section>
@@ -111,6 +121,7 @@
 
 <footer>
   <div class="wrap">
+    <div class="onward"><a class="button" href="../">Example problems and teams</a><a class="button" href="../../course/">The course</a></div>
     <p class="sponsor"><a href="https://ai.msu.edu/ai-ready">An AI-Ready Spartans project, Michigan State University</a></p>
   </div>
 </footer>
