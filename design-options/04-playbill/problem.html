@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind in a city street | Spartan Agentic AI Studio</title>
+<meta name="description" content="City planners study street-canyon airflow because it carries pollutants and heat. We model a 20 m by 20 m canyon as a 2D incompressible laminar lid-driven cavity at Re = 100 (far below real street values), with the lid moving right at rooftop speed U. The agent team writes a Python solver, validates it on fully developed 2D channel flow (exact solution) and the lid-driven cavity (published centerline velocities), and scales the cavity solution to the canyon.">
+<meta name="theme-color" content="#3A0A1F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2318453B'/%3E%3Crect x='3' y='3' width='10' height='3' fill='%23fff'/%3E%3Crect x='3' y='8' width='2' height='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="problem">
+<div class="bill">
+<header class="hero">
+  <p class="crumbs"><a href="index.html">Spartan Agentic AI Studio</a><span>/</span><a href="../../problems/">Problems</a></p>
+  <h1>Wind in a city street</h1>
+  <img class="cartoon" src="pictures/cartoon.png" width="1536" height="1024" alt="Two city buildings seen from the side, with wind blowing over their roofs and a large swirl of air turning between them in the street below.">
+  <p class="meta">Contributed by Spartan Agentic AI Studio, Michigan State University.</p>
+  <div class="actions"><a class="button" href="../../problems/cavity-city-airflow/team.zip" download="cavity-city-airflow-team.zip">Download the team (ZIP)</a></div>
+</header>
+<main>
+  <div class="brief">
+    <p class="course-note">Words with a dotted underline, like <span class="course-term">agent team</span>, are explained in <a href="https://agentic-spartans.github.io/course/#video-1">videos 1 to 3</a>.</p>
+    <section>
+<h2>The problem</h2>
+<p>City planners study street-canyon airflow because it carries pollutants and heat. We model a 20 m by 20 m canyon as a 2D incompressible laminar lid-driven cavity at Re = 100 (far below real street values), with the lid moving right at rooftop speed U. The <span class="course-term">agent team</span> writes a Python solver, validates it on fully developed 2D channel flow (exact solution) and the lid-driven cavity (published centerline velocities), and scales the cavity solution to the canyon.</p>
+<figure><img src="pictures/sketch.png" width="1350" height="900" alt="Schematic: rooftop wind at speed U drives a vortex whose center (star) the team computes. Width W and height H are 20 m; dashed line 0.1 H sits 2 m above the street."><figcaption>Schematic: rooftop wind at speed U drives a vortex whose center (star) the team computes. Width W and height H are 20 m; dashed line 0.1 H sits 2 m above the street.</figcaption></figure>
+</section>
+<section>
+<h2>What we want to find out</h2>
+<ul>
+<li>Where is the vortex center (stream function minimum), in meters from the left building and above the street?</li>
+<li>What is the maximum horizontal velocity magnitude |u|/U along y = 0.1 H (2 m above the street)?</li>
+<li>Does the solver reproduce the exact fully developed 2D channel profile and agree with published cavity centerline velocities?</li>
+</ul>
+</section>
+<section>
+<h2>What the agent team does</h2>
+<figure><img src="pictures/team.png" width="1536" height="1024" alt="You talk to the orchestrator, and you approve the plan from the planner before the implementer starts. The reviewer and verifier send problems back to the implementer. The report writer sends you the report."><figcaption>You talk to the <span class="course-term">orchestrator</span>, and you approve the <span class="course-term">plan</span> from the <span class="course-term">planner</span> before the <span class="course-term">implementer</span> starts. The <span class="course-term">reviewer</span> and <span class="course-term">verifier</span> send problems back to the <span class="course-term">implementer</span>. The <span class="course-term">report writer</span> sends you the report.</figcaption></figure>
+<p>The <span class="course-term">implementer</span> writes the solver, runs both benchmarks, and generates all tables and figures. The <span class="course-term">reviewer</span> checks the code; the <span class="course-term">verifier</span> reruns both benchmarks and independently recomputes errors and canyon values. You receive the code, tables, figures, a short summary, and a Word report.</p>
+</section>
+<section>
+<h2>What the calculation leaves out</h2>
+<p>The model is isothermal and omits 3D effects, turbulence, and heat or pollutant transport. At city wind speeds, flow in this canyon is turbulent (Re around 10^7), so this solution shows the laminar vortex pattern, not turbulent street velocities.</p>
+</section>
+<section>
+<h2>What you need to run it</h2>
+<p>The solver runs offline in Python 3 (NumPy, SciPy, Matplotlib); each benchmark must run in under 5 minutes on a laptop. The <span class="course-term">agent team</span> uses an AI model: a run costs about $0.38 and stops when it has spent $3.</p>
+</section>
+<section>
+<h2>What a good answer looks like</h2>
+<ul>
+<li>Both Re = 100 benchmarks must pass a <span class="course-term">verifier</span> rerun (80x20 channel, 40x40 cavity cells), with settings matching the task and delivered fields and tables agreeing with the rerun. In the channel, dimensionless |u-u_exact| and |v| are &lt;= 1e-12 at every node. In the cavity, vertical-centerline u/U and horizontal-centerline v/U match Ghia, Ghia and Shin (1982) within 0.05 pointwise. Both reach steady state (residuals below 1e-12 channel, 1e-6 cavity for the last 200 steps) with maximum absolute cell divergence &lt;= 1e-10.</li>
+<li>The solver follows the prescribed Chorin projection method on a staggered grid. It predicts velocities explicitly with second-order central differences for convection and diffusion, solves the pressure Poisson equation iteratively with homogeneous Neumann boundary conditions, and corrects velocities with the pressure gradient. It reads wall, inflow and outflow boundaries from a case file and refuses inadmissible cases, such as net inflow without outflow. Without code changes, it also matches hand-derived profiles for two new boundary combinations set by the <span class="course-term">verifier</span>, within 1e-9 at every node (maximum absolute cell divergence &lt;= 1e-10).</li>
+<li>Code-generated tables and figures (labeled axes, units) match the data and answer every question. The <span class="course-term">verifier</span> independently computes the vortex center and maximum |u|/U on y = 0.1 H; solver values must agree with the <span class="course-term">verifier</span>'s within one cell width (position) and 1e-3 (|u|/U).</li>
+<li>The summary states model assumptions and why a laminar solution cannot give turbulent street velocities. It gives reproduction commands, a matching results table, the Ghia et al. (1982) citation, and an AI disclosure naming the model.</li>
+</ul>
+</section>
+<section>
+<h2>What the team found</h2>
+<p>Our sample run passed all of the <span class="course-term">verifier</span>'s checks, and our own later check confirmed every answer.</p>
+<ul>
+<li>The vortex center sits 12.5 m from the left building (0.625 W) and 15.0 m above the street (0.75 H), high and slightly downwind of the canyon center (0.5 m grid spacing).</li>
+<li>The maximum |u|/U along y = 0.1 H is 0.0635. There the flow runs right to left, against the rooftop wind.</li>
+<li>Both benchmarks passed. The maximum dimensionless channel errors are 1.38e-14 in u and 3.55e-15 in v. The cavity's largest difference from Ghia et al. (1982) is 0.0087 for v/U on the horizontal centerline and 0.0048 for u/U on the vertical centerline, both within 0.05. The cavity's maximum absolute cell divergence is 2.46e-13.</li>
+</ul>
+<figure><img src="pictures/sample_1.png" width="750" height="885" alt="The main vortex fills most of the canyon, centered at the star (&quot;swirl center&quot;). Along the dashed line (&quot;2 m up&quot;), return flow peaks at the dot (&quot;fastest: 6.35%&quot;). Color shows speed normalized by rooftop wind speed; white curves are streamlines."><figcaption>The main vortex fills most of the canyon, centered at the star (&quot;swirl center&quot;). Along the dashed line (&quot;2 m up&quot;), return flow peaks at the dot (&quot;fastest: 6.35%&quot;). Color shows speed normalized by rooftop wind speed; white curves are streamlines.</figcaption></figure>
+
+<figure><img src="pictures/sample_2.png" width="750" height="840" alt="The solver (line) matches Ghia et al. (1982) (dots) for horizontal velocity along the vertical centerline, from bottom wall (0) to lid (1)."><figcaption>The solver (line) matches Ghia et al. (1982) (dots) for horizontal velocity along the vertical centerline, from bottom wall (0) to lid (1).</figcaption></figure>
+</section>
+  </div>
+  <section class="get on-paper" aria-label="Download">
+    <div class="wrap">
+      <p><b>Try it yourself.</b> The download holds the problem, the list of what a good answer must show and the <span class="course-term">agent team</span>. Unzip it into your Studio folder, open the unzipped folder in <a href="https://agentic-spartans.github.io/course/">OpenCode</a> as in <a href="https://agentic-spartans.github.io/course/#video-2">video 2</a>, and type <code>/do</code> to start a run. On Windows, extract the zip into Studio with <a href="https://agentic-spartans.github.io/course/windows/#A5-3">section A5, steps 3 to 8</a> of the walkthrough, then open the folder <code>Studio\cavity-city-airflow-team</code> as in <a href="https://agentic-spartans.github.io/course/windows/#A7">section A7</a>. When the team shows its plan, type Approve to start the work, or say what to change.</p>
+      <a class="button" href="../../problems/cavity-city-airflow/team.zip" download="cavity-city-airflow-team.zip">Download the team (ZIP)</a>
+    </div>
+  </section>
+  <aside class="run-details" aria-labelledby="run-details"><div class="wrap">
+<h2 id="run-details">Our test run</h2>
+<dl><dt>Run time</dt><dd>about 85 minutes per run</dd><dt>Run cost</dt><dd>about $0.38 per run</dd><dt><span class="course-term">Model</span></dt><dd>GPT-6 Luna, high reasoning effort</dd></dl>
+<p>Measured times and costs come from our test runs; each run varies.</p>
+</div></aside>
+</main>
+<footer><p class="sponsor"><a href="https://ai.msu.edu/ai-ready">An AI-Ready Spartans project, Michigan State University</a></p></footer>
+</div>
+</body>
+</html>

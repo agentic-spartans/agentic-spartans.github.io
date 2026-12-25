@@ -1,0 +1,122 @@
+@font-face { font-family: "Bevan"; src: url("fonts/Bevan.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "League Gothic"; src: url("fonts/LeagueGothic.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rokkitt"; src: url("fonts/Rokkitt.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body, h1, h2, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 3px; }
+h1 .line { display: block; }
+h1, h2 { text-wrap: balance; }
+p, li, figcaption, .who { text-wrap: pretty; }
+.brief p + p, .brief p + ul { margin-top: 1rem; }
+main:focus { outline: none; }
+.enroll, .go, .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; text-decoration: none; }
+.course-term { text-decoration: underline dotted 2px; text-underline-offset: 4px; }
+.skip { position: absolute; left: 8px; top: -100px; z-index: 9; padding: 12px 16px; background: #fff; color: #000; font-weight: 700; }
+.skip:focus { top: 8px; }
+.instructors b, .crumbs a { display: inline-block; }
+.instructors b a, .crumbs a, .sponsor a { display: inline-block; padding-block: 10px; }
+.instructors b { display: block; }
+.run-details dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 20px; }
+.run-details dt { font-weight: 700; }
+code { font-size: .95em; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* 04 Playbill: you direct, so the course is announced like a show */
+:root { --ink: #3A0A1F; --pink: #F4C3C5; --card: #FFF4E6; --red: #A51931; }
+body { background: var(--ink); color: var(--ink); font: 400 1.1875rem/1.45 Rokkitt, Rockwell, Georgia, serif; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+.bill { background: var(--pink); max-width: 80rem; margin-inline: auto; padding: 14px; text-align: center; box-shadow: inset 0 0 0 8px var(--pink), inset 0 0 0 14px var(--ink); }
+.hero, main, footer { padding-inline: clamp(10px, 4vw, 56px); }
+.hero { padding-top: 10px; }
+.name { font-weight: 700; font-size: 1.2rem; line-height: 1.2; }
+h1 .line, .problem h1 { font-family: Bevan, Rockwell, serif; font-weight: 400; font-size: clamp(2.1rem, 10.2vw, 7.4rem); line-height: 1; letter-spacing: -.02em; }
+h1 .line + .line { font-family: "League Gothic", Impact, sans-serif; font-size: clamp(3.6rem, 17.6vw, 9.6rem); line-height: .92; letter-spacing: .005em; color: var(--red); }
+.landing h1 { margin-top: 6px; }
+
+/* Tickets: the stub is the button */
+.tickets { --stub: 122px; display: grid; gap: 10px; margin-top: 10px; }
+.choice { display: grid; grid-template-columns: minmax(0, 1fr) var(--stub); background: var(--card); text-align: left;
+  -webkit-mask: radial-gradient(circle 9px at calc(100% - var(--stub)) 0, transparent 97%, #000), radial-gradient(circle 9px at calc(100% - var(--stub)) 100%, transparent 97%, #000); -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle 9px at calc(100% - var(--stub)) 0, transparent 97%, #000), radial-gradient(circle 9px at calc(100% - var(--stub)) 100%, transparent 97%, #000); mask-composite: intersect; }
+.choice p { padding: 13px 10px 13px 14px; align-self: center; }
+.who { display: block; font-weight: 800; font-size: 1.45rem; line-height: 1; }
+.what { display: block; margin-top: 5px; line-height: 1.18; font-size: 1.125rem; }
+.enroll { padding: 12px 10px 12px 14px; background: var(--red); color: #fff; font-weight: 700; font-size: 1.35rem; line-height: 1.05; border-left: 3px dashed var(--card); }
+.enroll:hover, .button:hover { background: var(--ink); }
+.enroll:focus-visible { outline-color: #fff; outline-offset: -9px; }
+.go { margin-top: 12px; font-weight: 700; font-size: 1.3rem; border-bottom: 3px solid var(--red); }
+.go:hover { background: var(--card); } .go span { margin-left: .4em; }
+.lede { max-width: 42rem; margin: 14px auto 36px; }
+
+h2 { font-family: "League Gothic", Impact, sans-serif; font-weight: 400; font-size: clamp(3.2rem, 7vw, 5.6rem); line-height: .95; }
+.work { border-top: 6px double var(--ink); padding-block: 32px; }
+/* The cast */
+.team { max-width: 38rem; margin: 18px auto 0; }
+.director { display: flex; align-items: baseline; gap: 10px; font-size: 1.5rem; font-weight: 600; }
+.director b { font-family: Bevan, serif; font-weight: 400; font-size: 2.8rem; line-height: 1; }
+.director::after { content: ""; order: 1; flex: 1; border-bottom: 4px dotted var(--ink); }
+.director span { order: 2; }
+.roles { margin-top: 18px; }
+.roles li { font-family: "League Gothic", Impact, sans-serif; font-size: clamp(3.1rem, 6vw, 4.6rem); line-height: 1; color: var(--red); }
+.doing { display: grid; gap: 18px; max-width: 58rem; margin: 30px auto 0; font-size: 1.35rem; line-height: 1.3; }
+.doing li + li { border-top: 2px solid var(--ink); padding-top: 18px; }
+.doing b { font-weight: 800; }
+.facts-band { border-block: 6px double var(--ink); padding-block: 22px; margin-bottom: 28px; }
+.facts { display: grid; gap: 12px; font-weight: 700; font-size: 1.5rem; line-height: 1.12; }
+.facts a { display: inline-block; padding-block: 9px; }
+
+footer { padding-block: 0 24px; }
+.instructors h2 { font-size: 2.6rem; }
+.instructors ul { display: grid; gap: 12px; margin-top: 4px; }
+.instructors b { font-weight: 800; font-size: 1.35rem; line-height: 1.2; }
+.instructors + .sponsor { margin-top: 20px; }
+
+/* Problem page */
+.crumbs { font-weight: 700; } .crumbs span { margin-inline: 10px; }
+.problem h1 { font-size: clamp(2.6rem, 8vw, 6.4rem); margin-top: 8px; }
+.cartoon { border: 12px solid var(--card); width: 100%; max-width: 62rem; margin: 18px auto 0; }
+.meta { margin-top: 16px; font-size: 1.3rem; }
+.actions { margin-block: 16px 32px; }
+.button { background: var(--red); color: #fff; font-weight: 700; font-size: 1.35rem; padding: 12px 26px; line-height: 1.1; }
+.course-note { border-block: 6px double var(--ink); padding-block: 16px; }
+.brief { font-size: 1.25rem; line-height: 1.45; }
+.brief section { padding-block: 36px 8px; }
+.brief section > p, .brief section > ul { max-width: 42rem; margin-inline: auto; text-align: left; }
+.brief h2 { margin-bottom: 14px; color: var(--red); }
+.brief li + li { border-top: 4px dotted var(--ink); margin-top: 14px; padding-top: 14px; }
+figure { margin: 26px auto; max-width: 56rem; background: var(--card); padding: 12px; }
+figure img { width: 100%; }
+figure:has(img[src*="sample"]) { max-width: 40rem; }
+figcaption { padding: 12px 4px 4px; max-width: 42rem; margin-inline: auto; text-align: left; font-size: 1.15rem; line-height: 1.35; }
+.get { border-top: 6px double var(--ink); margin-top: 28px; padding-block: 32px; }
+.get b { display: block; font-family: Bevan, serif; font-weight: 400; font-size: clamp(1.9rem, 5vw, 3.6rem); line-height: 1.1; }
+.get p { text-align: left; max-width: 42rem; margin: 0 auto 22px; } .get b { text-align: center; margin-bottom: 12px; }
+.run-details { border-top: 6px double var(--ink); padding-block: 24px; }
+.run-details h2 { font-size: 2.6rem; }
+.run-details dl { justify-content: center; grid-template-columns: max-content auto; text-align: left; margin-top: 8px; }
+.run-details p { margin-top: 12px; }
+
+@media (min-width: 800px) {
+  .bill { padding: 22px; box-shadow: inset 0 0 0 14px var(--pink), inset 0 0 0 20px var(--ink); }
+  .hero { padding-top: 14px; }
+  .name { font-size: 1.4rem; }
+  .landing h1 { margin-top: 4px; }
+  h1 .line { font-size: clamp(4rem, 8.2vw, 7.4rem); } h1 .line + .line { font-size: clamp(5rem, 11vw, 9.6rem); }
+  .tickets { --stub: 190px; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; }
+  .choice p { padding: 24px 18px 24px 26px; }
+  .who { font-size: 1.8rem; } .what { font-size: 1.3rem; margin-top: 8px; }
+  .enroll { font-size: 1.65rem; min-height: 11rem; }
+  .go { margin-top: 18px; }
+  .lede { font-size: 1.3rem; margin-bottom: 48px; }
+  .work { padding-block: 56px; }
+  .roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 40px; } .team { max-width: 54rem; }
+  .doing { grid-template-columns: 1fr 1fr; gap: 28px 0; margin-top: 44px; }
+  .doing li, .doing li + li { border: 0; padding: 0 32px; } .doing li:nth-child(even) { border-left: 2px solid var(--ink); }
+  .facts { grid-template-columns: .7fr .9fr 1.2fr 1.5fr; align-items: center; gap: 0; } .facts li { padding-inline: 16px; } .facts li + li { border-left: 2px solid var(--ink); }
+  .instructors ul { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+}
