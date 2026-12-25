@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spartan Agentic AI Studio</title>
+<meta name="description" content="A free, self-paced online course for MSU students in any major: build a small team of AI agents, check its work, and point it at a problem from your own field.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentic-spartans.github.io/">
+<meta property="og:title" content="Spartan Agentic AI Studio">
+<meta property="og:description" content="Direct a team of AI agents. A free, self-paced online course for MSU students in any major.">
+<meta name="theme-color" content="#121B3F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2318453B'/%3E%3Crect x='3' y='3' width='10' height='3' fill='%23fff'/%3E%3Crect x='3' y='8' width='2' height='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="landing">
+<a class="skip" href="#content">Skip to content</a>
+<header class="hero">
+  <svg class="chart" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><g class="grid"><circle cx="200" cy="200" r="40"/><circle cx="200" cy="200" r="80"/><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="199"/><path d="M240.0 200.0L399.0 200.0M234.6 220.0L372.3 299.5M220.0 234.6L299.5 372.3M200.0 240.0L200.0 399.0M180.0 234.6L100.5 372.3M165.4 220.0L27.7 299.5M160.0 200.0L1.0 200.0M165.4 180.0L27.7 100.5M180.0 165.4L100.5 27.7M200.0 160.0L200.0 1.0M220.0 165.4L299.5 27.7M234.6 180.0L372.3 100.5"/></g><g class="dust"><circle cx="382.3" cy="200.1" r="0.9"/><circle cx="239.8" cy="357.3" r="1.2"/><circle cx="121.3" cy="344.7" r="1.5"/><circle cx="48.5" cy="158.2" r="1.3"/><circle cx="238.1" cy="114.6" r="1.0"/><circle cx="158.5" cy="46.8" r="0.6"/><circle cx="147.6" cy="81.1" r="1.7"/><circle cx="223.5" cy="137.7" r="1.2"/><circle cx="339.6" cy="126.8" r="1.3"/><circle cx="39.6" cy="115.2" r="1.7"/><circle cx="123.6" cy="279.1" r="1.6"/><circle cx="163.3" cy="264.5" r="0.9"/><circle cx="107.1" cy="244.8" r="1.7"/><circle cx="48.2" cy="142.8" r="1.6"/><circle cx="292.7" cy="235.8" r="1.2"/><circle cx="76.8" cy="193.2" r="0.8"/><circle cx="237.4" cy="175.9" r="1.0"/><circle cx="113.7" cy="328.6" r="1.7"/><circle cx="123.0" cy="192.8" r="1.0"/><circle cx="176.0" cy="312.2" r="1.1"/><circle cx="131.3" cy="320.3" r="1.3"/><circle cx="219.0" cy="379.9" r="1.1"/><circle cx="298.7" cy="85.2" r="1.3"/><circle cx="65.7" cy="186.3" r="1.4"/><circle cx="311.1" cy="155.6" r="1.4"/><circle cx="199.0" cy="345.5" r="1.0"/><circle cx="142.3" cy="304.0" r="1.5"/><circle cx="245.5" cy="155.9" r="1.6"/><circle cx="307.0" cy="256.9" r="0.7"/><circle cx="367.4" cy="289.1" r="0.8"/><circle cx="151.4" cy="146.7" r="1.1"/><circle cx="141.1" cy="161.1" r="1.7"/><circle cx="334.2" cy="81.0" r="1.7"/><circle cx="338.7" cy="109.2" r="0.9"/><circle cx="294.5" cy="206.2" r="0.6"/><circle cx="349.2" cy="201.5" r="0.8"/><circle cx="192.6" cy="67.3" r="1.4"/><circle cx="213.4" cy="377.9" r="0.8"/><circle cx="73.8" cy="327.9" r="0.7"/><circle cx="189.7" cy="200.7" r="1.7"/><circle cx="81.0" cy="61.7" r="0.5"/><circle cx="266.7" cy="151.6" r="1.8"/><circle cx="56.4" cy="137.6" r="0.8"/><circle cx="214.8" cy="285.6" r="1.2"/><circle cx="357.7" cy="253.8" r="1.4"/><circle cx="170.0" cy="69.3" r="0.5"/><circle cx="340.1" cy="316.4" r="0.7"/><circle cx="131.6" cy="34.0" r="0.5"/><circle cx="330.9" cy="81.8" r="1.8"/><circle cx="359.4" cy="152.9" r="1.0"/><circle cx="201.8" cy="362.1" r="1.6"/><circle cx="126.1" cy="254.9" r="1.0"/><circle cx="307.7" cy="107.4" r="1.0"/><circle cx="82.3" cy="87.4" r="0.9"/><circle cx="180.8" cy="78.0" r="0.8"/><circle cx="128.7" cy="374.6" r="1.8"/><circle cx="80.5" cy="68.8" r="1.7"/><circle cx="247.6" cy="345.0" r="0.7"/><circle cx="58.2" cy="202.3" r="1.5"/><circle cx="324.3" cy="155.9" r="0.7"/><circle cx="126.9" cy="225.5" r="1.4"/><circle cx="58.9" cy="180.6" r="1.2"/><circle cx="205.1" cy="85.7" r="1.5"/><circle cx="302.5" cy="216.9" r="1.2"/><circle cx="247.3" cy="354.5" r="0.9"/><circle cx="213.8" cy="353.7" r="1.1"/><circle cx="348.7" cy="276.1" r="1.6"/><circle cx="356.3" cy="108.1" r="1.4"/><circle cx="229.2" cy="192.3" r="1.5"/><circle cx="69.8" cy="104.1" r="1.7"/></g><polyline class="link" points="92,250 142,168 196,214 236,130 292,178 318,96"/><g class="six"><circle cx="92" cy="250" r="10"/><circle cx="142" cy="168" r="5"/><circle cx="196" cy="214" r="5"/><circle cx="236" cy="130" r="5"/><circle cx="292" cy="178" r="5"/><circle cx="318" cy="96" r="5"/></g></svg>
+  <div class="wrap">
+    <p class="name">Spartan Agentic AI Studio</p>
+    <h1><span class="line">Direct a team</span> <span class="line">of AI agents.</span></h1>
+    <div class="choices">
+      <div class="choice choice-s">
+        <p><b class="who">Students only:</b> <span class="what">the full course, about 10 hours, with a project to hand in.</span></p>
+        <a class="enroll" href="https://apps.d2l.msu.edu/selfenroll/course/2752428" aria-label="Enroll in D2L, students only">Enroll in D2L</a>
+      </div>
+      <div class="choice choice-g">
+        <p><b class="who">Graduate students, postdocs, faculty and staff:</b> <span class="what">a shorter version, about 3 hours, with no project to hand in.</span></p>
+        <a class="enroll" href="https://apps.d2l.msu.edu/selfenroll/course/2769339" aria-label="Enroll in the shorter version, for graduate students, postdocs, faculty and staff">Enroll in the shorter version</a>
+      </div>
+    </div>
+    <nav class="course-nav" aria-label="Course"><a class="go" href="../../course/">Videos and course files <span aria-hidden="true">&rarr;</span></a></nav>
+    <p class="lede">A free, self-paced online course for anyone at MSU: build a small team of AI agents, check its work, and point it at a problem from your own field. Running the teams needs a Mac, Windows or Linux computer; on a Chromebook, iPad or phone you can still <a href="../../course/">watch the videos</a>. The videos and course files are open to anyone.</p>
+  </div>
+</header>
+<main id="content" tabindex="-1">
+  <section class="work wrap" aria-labelledby="work-title">
+    <h2 id="work-title">What you will do</h2>
+    <div class="team" role="group" aria-label="Your agent team"><svg class="lines wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="4,62 22,24 38,66 54,26 70,68 82,22" vector-effect="non-scaling-stroke"/></svg><svg class="lines tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="8,7 50,24 10,42 48,58 12,76 44,93" vector-effect="non-scaling-stroke"/></svg>
+        <div class="director"><b>You</b> <span>The director</span></div>
+        <ul class="roles" role="list">
+          <li>Planner</li>
+          <li>Implementer</li>
+          <li>Reviewer</li>
+          <li>Verifier</li>
+          <li>Report writer</li>
+        </ul>
+      </div>
+    <ul class="doing" role="list">
+          <li><b>Run a team of AI agents.</b> You set the goal and make the final call.</li>
+          <li><b>Practice on real problems</b> from faculty across MSU's colleges.</li>
+          <li><b>Write the rubric your verifier checks against</b>, so you decide what good work looks like.</li>
+          <li><b>Adapt the team</b> to a problem from your own field.</li>
+        </ul>
+  </section>
+  <section class="facts-band" aria-label="Course facts"><div class="wrap"><ul class="facts" role="list">
+        <li>Non-credit</li>
+        <li>No coding needed</li>
+        <li>About 10 hours (shorter version: about 3)</li>
+        <li>Undergraduates who finish: on your <a href="https://undergrad.msu.edu/programs/ser">Spartan Experience Record</a></li>
+      </ul></div></section>
+</main>
+<footer><div class="wrap">
+  <section class="instructors" aria-labelledby="instructors-title">
+      <h2 id="instructors-title">Instructors</h2>
+      <ul>
+        <li><b><a href="https://engineering.msu.edu/directory/faculty/junlin">Junlin Yuan</a></b>Mechanical Engineering, College of Engineering</li>
+        <li><b><a href="https://directory.cal.msu.edu/koutiany/">Tianyi Kou-Herrema</a></b>Digital Humanities @ MSU, College of Arts &amp; Letters</li>
+        <li><b><a href="https://lib.msu.edu/staff/barber85">Jonathan Barber</a></b>Digital Scholarship Lab, MSU Libraries</li>
+      </ul>
+    </section>
+  <p class="sponsor"><a href="https://ai.msu.edu/ai-ready">An AI-Ready Spartans project, Michigan State University</a></p>
+</div></footer>
+</body>
+</html>
