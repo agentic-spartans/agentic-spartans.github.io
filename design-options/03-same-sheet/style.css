@@ -1,0 +1,139 @@
+@font-face { font-family: "Shantell Sans"; src: url("fonts/ShantellSans.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body, h1, h2, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 3px; }
+h1 .line { display: block; }
+h1, h2, .who { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
+.brief p + p, .brief p + ul { margin-top: 1rem; }
+main:focus { outline: none; }
+.enroll, .go, .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; text-decoration: none; }
+.course-term { text-decoration: underline dotted 2px; text-underline-offset: 4px; }
+.skip { position: absolute; left: 8px; top: -100px; z-index: 9; padding: 12px 16px; background: #fff; color: #000; font-weight: 700; }
+.skip:focus { top: 8px; }
+.instructors b, .crumbs a { display: inline-block; }
+.instructors b a, .crumbs a, .sponsor a { display: inline-block; padding-block: 10px; }
+.instructors b { display: block; }
+.run-details dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 20px; }
+.run-details dt { font-weight: 700; }
+code { font-size: .95em; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* 03 Same sheet: the page is the paper the course pictures are drawn on */
+:root { --paper: #FAE8D4; --green: #18453B; --coral: #D4572F; --hatch: repeating-linear-gradient(118deg, rgba(24, 69, 59, .16) 0 2px, transparent 2px 7px); }
+body { background: var(--paper); color: var(--green); font: 450 1.0625rem/1.5 "Shantell Sans", "Comic Sans MS", cursive, sans-serif; }
+.defs { position: absolute; }
+.wrap { max-width: 76rem; margin-inline: auto; padding-inline: clamp(18px, 4vw, 48px); }
+:focus-visible { outline: 4px solid var(--green); outline-offset: 5px; border-radius: 6px; }
+h1, h2 { font-weight: 800; letter-spacing: -.02em; line-height: 1.04; }
+
+/* Drawn shapes: the line wobbles, the words do not */
+.choice, .enroll, .go, .button, .director, .roles li { position: relative; z-index: 0; }
+.choice::before, .enroll::before, .go::before, .button::before, .director::before, .roles li::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 12px; filter: url(#rough); }
+.choice::before { background: var(--hatch); border: 3px solid var(--green); }
+.enroll::before, .button::before, .director::before, .roles li::before { background: repeating-linear-gradient(112deg, #0F362D 0 2px, transparent 2px 6px) var(--green); }
+.enroll, .button { color: #fff; font-weight: 700; font-size: 1.2rem; line-height: 1.1; padding: 12px 24px; }
+.enroll:hover::before, .button:hover::before { background: #0B2A23; box-shadow: 7px 7px 0 var(--coral); }
+
+.landing .hero { padding-top: 14px; }
+.name { font-weight: 700; }
+h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); margin-top: 6px; }
+.fork { display: none; }
+.choices { position: relative; display: grid; gap: 14px; margin-top: 16px; padding-left: 34px; }
+.choices::before { content: ""; position: absolute; left: 8px; top: -8px; bottom: 25%; width: 22px; border: solid var(--coral); border-width: 0 0 4px 4px; filter: url(#rough); }
+.choice { padding: 13px 16px 16px; }
+.choice::after { content: ""; position: absolute; left: -16px; top: calc(50% - 9px); border: 9px solid transparent; border-left: 14px solid var(--coral); border-right: 0; filter: url(#rough); }
+.choice-s { --x: 0; } 
+.who { display: block; font-weight: 800; font-size: 1.3rem; line-height: 1.15; }
+.what { display: block; margin-top: 3px; line-height: 1.32; }
+.enroll { margin-top: 10px; }
+.go { margin-top: 20px; font-weight: 700; font-size: 1.15rem; line-height: 1.1; padding: 12px 20px; }
+.go::before { border: 3px solid var(--coral); }
+.go:hover::before { background: rgba(212, 87, 47, .2); }
+.go span { margin-left: .4em; }
+.lede { margin-top: 18px; max-width: 42rem; }
+
+.work { padding-block: clamp(56px, 8vw, 104px) 40px; }
+h2 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
+/* The team, drawn like the team picture: you, a line down, the agents in the shaded box */
+.team { margin-top: 24px; }
+.director { color: #fff; width: 200px; margin-inline: auto; padding: 14px; text-align: center; }
+.director b { display: block; font-size: 2.2rem; font-weight: 800; line-height: 1.05; }
+.roles { position: relative; margin-top: 44px; padding: 26px 20px; display: grid; gap: 34px; justify-items: center; }
+.roles::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--hatch); border: 2px solid rgba(24, 69, 59, .5); border-radius: 18px; filter: url(#rough); }
+.roles::after { content: ""; position: absolute; z-index: -1; left: calc(50% - 2px); top: -44px; bottom: 60px; width: 4px; background: var(--green); filter: url(#rough); }
+.roles li { color: #fff; font-weight: 700; font-size: 1.35rem; padding: 12px 20px; width: 220px; text-align: center; }
+.roles li::after { content: ""; position: absolute; left: calc(50% - 10px); top: -14px; border: 10px solid transparent; border-top: 14px solid var(--green); border-bottom: 0; }
+.doing { display: grid; gap: 20px; margin-top: 36px; font-size: 1.15rem; }
+.doing li, .brief li { position: relative; padding-left: 30px; }
+.doing li::before, .brief li::before { content: ""; position: absolute; left: 0; top: .62em; width: 18px; height: 4px; background: var(--coral); border-radius: 3px; transform: rotate(-8deg); }
+.doing b { font-weight: 800; }
+.facts { display: grid; gap: 12px 28px; padding-block: 24px 40px; font-weight: 700; font-size: 1.2rem; line-height: 1.3; border-top: 4px solid var(--coral); }
+
+footer { background: var(--green); color: #fff; }
+footer :focus-visible { outline-color: #fff; }
+footer .wrap { padding-block: 36px 24px; }
+.instructors h2 { font-size: 1.6rem; }
+.instructors ul { display: grid; gap: 16px; margin-top: 8px; }
+.instructors + .sponsor { margin-top: 20px; }
+
+/* Problem page: pictures have no frame, they are part of the sheet */
+.crumbs { font-weight: 700; padding-top: 6px; } .crumbs span { margin-inline: 10px; }
+.problem .hero { padding-bottom: 8px; }
+.cartoon { width: calc(100% + 2 * clamp(18px, 4vw, 48px)); max-width: none; margin-inline: calc(-1 * clamp(18px, 4vw, 48px)); -webkit-mask: linear-gradient(transparent, #000 9% 91%, transparent); mask: linear-gradient(transparent, #000 9% 91%, transparent); }
+.problem h1 { margin-top: 12px; }
+.meta { margin-top: 14px; font-size: 1.1rem; }
+.actions { margin-top: 18px; }
+.course-note { margin-top: 28px; }
+.brief section { margin-top: clamp(44px, 6vw, 72px); }
+.brief h2 { margin-bottom: 14px; }
+.brief section > p, .brief section > ul, .course-note { max-width: 44rem; }
+.brief ul { display: grid; gap: 14px; }
+figure { margin-block: 26px; }
+figure img { width: 100%; }
+figure img[src*="team"] { -webkit-mask: linear-gradient(transparent, #000 3% 97%, transparent); mask: linear-gradient(transparent, #000 3% 97%, transparent); }
+figure img[src*="sketch"], figure img[src*="sample"] { border-radius: 14px; mix-blend-mode: multiply; background: #fff; }
+figure img[src*="sample"] { max-width: 640px; mix-blend-mode: normal; }
+figcaption { margin-top: 10px; max-width: 44rem; font-size: 1rem; line-height: 1.45; }
+.get .wrap { border-top: 4px solid var(--coral); padding-block: 32px; margin-top: 24px; }
+.get b { display: block; font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.1; margin-bottom: 8px; font-weight: 800; }
+.get p { max-width: 46rem; margin-bottom: 22px; }
+.run-details .wrap { padding-block: 8px 40px; }
+.run-details h2 { font-size: 1.5rem; margin-bottom: 8px; }
+.run-details p { margin-top: 12px; }
+
+@media (min-width: 800px) {
+  .landing .hero { padding-top: 22px; }
+  .landing .hero h1 { text-align: center; margin-top: 10px; font-size: clamp(2.9rem, 5.8vw, 4.7rem); white-space: nowrap; }
+  .landing h1 .line { display: inline; }
+  .landing .name { text-align: center; font-size: 1.2rem; }
+  .fork { display: block; width: 100%; height: 64px; fill: none; stroke: var(--coral); stroke-width: 5px; margin-top: 10px; filter: url(#rough); }
+  .choices { grid-template-columns: 1fr 1fr; --g: clamp(32px, 5vw, 80px); gap: var(--g); padding: 0; margin-top: 6px; }
+  .choices::before { display: none; }
+  .choice { padding: 24px 28px 26px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; }
+  .choice::after { left: calc(50% - 9px + var(--g) / 4); top: -14px; border: 11px solid transparent; border-top: 16px solid var(--coral); border-bottom: 0; }
+  .choice-g::after { left: calc(50% - 13px - var(--g) / 4); }
+  .who { font-size: 1.75rem; } .what { font-size: 1.15rem; margin-top: 6px; }
+  .enroll { margin-top: 16px; font-size: 1.35rem; padding: 14px 32px; }
+  .after { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; margin-top: 28px; }
+  .after .lede { grid-row: 1; margin: 0; max-width: 48rem; } .after .go { margin: 0; }
+  .roles { grid-template-columns: repeat(5, 1fr); gap: 30px; padding: 40px 28px; }
+  .roles::after { bottom: auto; height: 44px; }
+  .roles li { width: 100%; padding: 16px 4px; font-size: clamp(1rem, 1.6vw, 1.3rem); }
+  .roles li::after { left: -24px; top: calc(50% - 10px); border: 10px solid transparent; border-left: 16px solid var(--green); border-right: 0; }
+  .roles li:first-child::after { display: none; }
+  .doing { grid-template-columns: 1fr 1fr; gap: 28px 56px; }
+  .facts { grid-template-columns: .7fr .9fr 1.2fr 1.6fr; }
+  .instructors ul { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .problem .hero { display: grid; grid-template-columns: 5fr 7fr; column-gap: 32px; align-content: center; }
+  .crumbs { grid-column: 1 / -1; }
+  .problem .cartoon { grid-column: 2; grid-row: 2 / 5; width: 100%; margin: 0; align-self: center; -webkit-mask: linear-gradient(transparent, #000 9% 91%, transparent), linear-gradient(90deg, transparent, #000 5% 95%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(transparent, #000 9% 91%, transparent) intersect, linear-gradient(90deg, transparent, #000 5% 95%, transparent); }
+  .problem h1 { align-self: end; font-size: clamp(3.4rem, 6vw, 5.4rem); } .actions { align-self: start; }
+  .get .wrap { display: flex; justify-content: space-between; align-items: center; gap: 48px; }
+  .get p { margin: 0; } .get .button { flex: none; }
+}
