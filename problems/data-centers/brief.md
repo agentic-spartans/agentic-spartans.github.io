@@ -8,55 +8,55 @@ Model: GPT-6 Luna, high reasoning effort
 
 ## The problem
 
-A data center is a large building full of computers that run websites and AI services. From October 2023 to September 2026, US news ran more articles about new ones than one person can read. We look for the subjects this news kept returning to, which a program finds as topics, or groups of words that often appear together.
+We track how topics in English-language news and trade coverage of US data centers changed from 2023Q4 to 2026Q3. The {{agent team}} gathers article excerpts by monthly search, fits LDA, computes quarterly topic shares and correlations, and traces results to articles.
 
-![The steps run from left to right, from monthly web searches to charts of each topic over time. The orange box tests the program on made-up news first, and the bottom arrow links each chart point to its articles.](sketch.png)
+![Monthly searches lead to topic charts; the orange box marks synthetic validation, and the bottom box traces chart points back to articles.](sketch.png)
 
 ## What we want to find out
 
-- Where did the articles come from, how were they searched, and how many outlets, such as newspapers and trade magazines, published them?
-- How many topics does a rule set before the run choose, and how close were the other numbers it tried?
-- What are the topics, and how do the four that changed most rise and fall over 12 quarters of three months?
-- Which topics rise and fall together, or in opposite directions, and which articles does that point to for close reading?
-- How can you follow a topic, a point on a chart or two linked topics back to their articles?
-- How do we respect copyright, since every article still belongs to the outlet that published it?
+- How was the corpus gathered, and how many outlets are covered?
+- How many topics (K) does a prespecified NPMI coherence rule select, and how close were the alternatives?
+- What are the topics, and how do the four topics whose shares changed most trend over the quarters?
+- Which topics correlate across quarters and across articles, and what does that suggest for close reading?
+- How do you trace a topic, chart point or correlation to articles?
+- How is copyright respected in storage and delivery?
 
 ## What the agent team does
 
-![The {{orchestrator}} at the top starts the {{planner}}, and you approve the {{plan}} before the {{searchers}} and then the {{implementer}} start. The {{reviewer}} and the {{verifier}} send work with problems back, and the {{report writer}} sends the report up to you.](team.png)
+![The {{orchestrator}} starts the {{planner}}; you approve the {{plan}} before the {{searchers}} and {{implementer}} start. The {{reviewer}} and {{verifier}} send problems back, and the {{report writer}} sends you the report.](team.png)
 
-In this {{agent team}}, the four {{searchers}} each run nine of the 36 monthly web searches, one search per month. The {{implementer}} writes the programs that keep the US articles, find the topics and draw the charts. The {{reviewer}} reads the work for problems, and the {{verifier}} repeats it on its own before the {{report writer}} writes your report.
+Four {{searchers}} run nine monthly searches each; the {{implementer}} writes and runs the scripts for the corpus, LDA and plots. The {{reviewer}} checks the work, and the {{verifier}} reruns the scripts on the recorded searches and on a synthetic corpus before the {{report writer}} writes your Word report.
 
 ## What the topics can and cannot show
 
-- The search favors well-known outlets and recent articles, so our articles do not stand for all US news on data centers.
-- The program reads only the short excerpt the search shows for each article, never the full article.
-- A topic name, such as power and nuclear, is our own reading of its top words and articles.
-- Twelve quarters are too few to prove that one topic causes another, so topics that move together are only clues.
+- Top-ranked search results favor well-known outlets and recent articles, so the corpus is not a representative sample of the coverage.
+- The model reads excerpts (up to 1,500 characters), never full articles.
+- Topic labels, such as "power and nuclear", are our interpretations of top terms and articles.
+- Correlations over twelve quarters cannot show causation; they only prompt close reading.
 
 ## What you need to run it
 
-A run stops when it has spent $3.
+The scripts need Python 3.13, and the {{searchers}} use OpenCode's Exa search. A run stops when it has spent $3.
 
 ## What a good answer looks like
 
-- The {{verifier}} hides known topics in made-up news, and the programs must find them and how they rise and fall. Finding a known answer is why we trust the programs on real news.
-- Running the programs again on the saved search results gives the same numbers, and the charts agree with them.
-- There are at least 130 real articles from at least 40 outlets, and at most one link in twenty no longer opens. No article text is shared, because the articles belong to their publishers.
-- Every file the team promised is there, and the report answers each question from the results. The report also says that the search favors well-known outlets and that AI produced it.
+- On a synthetic corpus made by the {{verifier}}, the unchanged scripts recover the planted K within 1, the four topics with planted trends or correlations (each at a topic-word cosine of at least 0.90), and those trends and correlations.
+- Rebuilding from the recorded searches reproduces the index and term counts. When the {{verifier}} reruns the LDA, K is the same, and the topic-word, document-topic and quarterly topic-share tables match within 1e-6.
+- The corpus holds at least 130 news or trade articles about the US from at least 40 outlets, or up to 10% fewer of either if the written summary says so. At most 5% of the URLs are dead, and article text stays in the working folder.
+- All expected files are delivered; the summary answers all questions from the tables, states search bias and correlation limits, and discloses AI authorship.
 
 ## What the team found
 
-Our sample run met all four points above, and a second, independent test at the Studio agreed.
+Our sample run passed all of the {{verifier}}'s checks, and our own later check agreed.
 
-- Each monthly search used only the words data centers, the month and year, and United States. The 36 searches returned 288 results. The team kept each US news or trade article once, which left 155 articles from 58 outlets.
-- The rule tried every number of topics from three to twelve. It gave each number a score that is higher when each topic's top words share more articles. Six topics scored highest, at 0.0750, just ahead of ten topics at 0.0746, so the choice was close.
-- We named the six topics from their top words and articles. They are Stargate and the AI build-out, property firms in Virginia, corporate campuses, construction of campuses, power and nuclear, and projects and local approvals. Stargate is a large AI data center project of the companies OpenAI and Oracle.
-- Each article mixes several topics, and a topic's share is the part of an article it fills, averaged over a quarter. We chart the four topics whose share changed most from the first two quarters to the last two. Stargate rose from about 4 to 11 percent and peaked at 41 percent in July to September 2025. Over the same span, property firms fell from 19 to 13 percent.
-- A correlation runs from minus 1 to 1 and says how closely two topics rise and fall together across quarters. Property firms and construction moved together, at 0.57, and construction and local approvals moved oppositely, at minus 0.61. Within single articles, all fifteen pairs of topics had slightly negative correlations. Shares that add up to 100 percent can cause this, so it does not show that the subjects avoid each other. The quarters where property firms and construction were both high or both low are worth reading closely.
-- The tables list the articles behind each topic and each quarter, with their titles, outlets, dates and links. For example, the Stargate peak leads to seven articles, the first a CNBC news article of July 22, 2025. One of the 155 links now opens a page that was taken down.
-- The excerpts the program read stayed in the run's private working folder. We share only tables, charts, titles and links, never article text.
+- Thirty-six monthly Exa searches ("data centers", month, year, "United States") yielded 155 articles from 58 outlets after filtering (7 to 18 per quarter; 44 from one outlet).
+- The rule selected K = 6 (mean NPMI 0.0750) from batch LDA fits with K = 3 to 12, barely ahead of K = 10 (0.0746).
+- Six topics emerged: "Stargate and the AI build-out" (OpenAI and Oracle's large AI project); "property firms in Virginia"; "corporate campuses"; "construction of campuses"; "power and nuclear"; and "projects and local approvals".
+- From the first two to the last two quarters, four topic shares changed most. Stargate rose from about 4% to 11%, peaking at 41.3% in 2025Q3; property firms fell from 19% to 13%; construction rose from 19% to 22%; and power and nuclear fell from 24% to 21%.
+- Across quarters, construction correlates negatively with local approvals (r = -0.615) and positively with property firms (r = 0.574). Quarters when construction and property firms are both high or both low merit close reading. Across articles, all 15 topic-pair correlations are slightly negative. Topic shares sum to one in every article and quarter, which can produce negative correlations, so the negative values alone do not show that topics exclude each other.
+- Document IDs link every topic, chart point and correlation to article titles and URLs (one of the 155 URLs is dead). The 2025Q3 Stargate peak, for example, leads to 7 articles.
+- The scripts fetched no pages from publishers, and the excerpts stayed in the working folder. Deliverables include scripts, tables, charts, article metadata and URLs, a summary and a Word report, never article text.
 
-![Each line chart follows one topic's average share of an article by quarter, since one article counts toward several topics; the dot at 41 in the top chart is the Stargate peak. Redrawn from the sample's saved data for phone reading.](sample_1.png)
+![Quarterly mean share (percent) of the four topics that changed most; in the top panel, the dot at 41 marks the 2025Q3 Stargate peak.](sample_1.png)
 
-![Each bar chart shows one topic's ten top words, and a bar at 0.04 means the word makes up about 4 percent of that topic's words. Redrawn from the sample's saved data for phone reading.](sample_2.png)
+![Top 10 terms per topic, by term weight; "google" ranks second in corporate campuses.](sample_2.png)
