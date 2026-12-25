@@ -32,7 +32,7 @@ body { background: var(--sky); color: var(--pale); font: 400 1.125rem/1.5 Jost, 
 .hero { position: relative; isolation: isolate; overflow: hidden; }
 .chart { position: absolute; z-index: -1; width: 34rem; right: -15rem; top: -11rem; }
 .grid, .lines { fill: none; stroke: var(--line); stroke-width: 1; } .grid { stroke: #2C3970; }
-.dust { fill: #7F8EC9; } .link { display: none; } .six { display: none; }
+.dust { fill: #5566A8; } .link { display: none; } .six { display: none; }
 .name { padding-top: 14px; font-weight: 600; letter-spacing: .01em; }
 h1 { font-weight: 500; font-size: clamp(2.8rem, 12.4vw, 3.4rem); line-height: .98; letter-spacing: -.035em; }
 .landing h1 { margin-top: 4px; }
