@@ -8,8 +8,8 @@ ul { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 3px; }
 h1 .line { display: block; }
-h1, h2, .who { text-wrap: balance; }
-p, li, figcaption { text-wrap: pretty; }
+h1, h2 { text-wrap: balance; }
+p, li, figcaption, .who { text-wrap: pretty; }
 .brief p + p, .brief p + ul { margin-top: 1rem; }
 main:focus { outline: none; }
 .enroll, .go, .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; text-decoration: none; }
@@ -41,7 +41,7 @@ h1 { font-weight: 700; font-size: clamp(2.6rem, 6.1vw, 5.9rem); line-height: .93
 .choice { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; border-radius: 50% 50% 0 0 / 84px 84px 0 0; padding: 52px 12px 14px; }
 .choice-s { background: var(--green); color: #fff; }
 .choice-g { background: var(--lilac); color: var(--ink); }
-.who { display: block; font-weight: 700; font-size: 1.2rem; line-height: 1.12; letter-spacing: -.02em; text-align: center; }
+.who { display: block; font-weight: 700; font-size: 1.2rem; line-height: 1.12; letter-spacing: -.02em; text-align: center; text-wrap: balance; }
 .choice-s .who { font-size: 1.6rem; padding-inline: 8px; }
 .what { display: block; margin-top: 10px; line-height: 1.32; font-size: 1rem; text-align: center; }
 .enroll { font-weight: 700; font-size: 1.15rem; line-height: 1.1; padding: 10px; min-height: 64px; border-radius: 6px; }
