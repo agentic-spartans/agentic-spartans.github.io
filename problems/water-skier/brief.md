@@ -8,57 +8,55 @@ Model: GPT-6 Luna, high reasoning effort
 
 ## The problem
 
-In a slalom water skiing contest, a skier on one ski swings far out behind a motorboat to pass floating markers. In our simpler case, the boat circles at a steady speed and the skier follows on a bigger circle. Going around a circle, the skier keeps changing direction, and physics calls this an acceleration toward the center (normal acceleration).
+A boat tows a skier on one ski around a circle at constant speed; in the steady state we model, the skier follows at the same angular rate on a wider circle and so moves faster than the boat. The {{agent team}} writes a Python script that takes boat speed v_b, boat path radius R_b about a fixed center O, rope length L, and skier mass m, and uses rope geometry and Newton's second law with quadratic drag D. It solves for the skier's path radius R_s, lag angle δ behind the boat, speed v_s, normal acceleration a_N, and rope tension T; the skier planes if the ski's lift capacity is at least the skier's weight and sinks otherwise.
 
-![Seen from above, boat and skier circle the center O at distances R_b and R_s, with speeds v_b and v_s. The skier trails by angle δ on rope L; T is rope pull, D water drag, a_N acceleration toward the center.](sketch.png)
+![Top view: boat and skier circle the center O at radii R_b and R_s with speeds v_b and v_s. The skier lags by angle δ on a rope of length L; T is rope tension, D drag, and a_N normal acceleration.](sketch.png)
 
 ## What we want to find out
 
-- When the boat goes faster, how do the skier's speed, acceleration toward the center and rope pull (rope tension) change, and can the skier stay up (planing)?
-- What does a smaller or larger boat circle do to the skier's speed and the rope's pull?
-- What does a longer or a shorter rope do to the skier's speed and the rope's pull?
-- What does a heavier or a lighter skier do to the skier's speed, the rope's pull and the speed needed to stay up?
-- When is the skier too slow for the ski to hold them up, so that the skier sinks?
+- How does boat speed v_b affect skier speed v_s, normal acceleration a_N, rope tension T, and planing?
+- How does boat path radius R_b change v_s, a_N, and T?
+- How does rope length L change v_s, a_N, and T?
+- How does skier mass m change v_s, a_N, T, and the minimum planing speed?
+- When does the skier sink?
 
 ## What the agent team does
 
-![Each box is one {{agent}}, an AI program with one job, and the arrows show the order of the work. The {{reviewer}} sends back the issues it finds, and the {{verifier}} redoes the numbers and sends back a fail.](team.png)
+![Each box is an {{agent}}, an AI program with one job; arrows show the order of the work. The {{reviewer}} and {{verifier}} send problems back to the {{implementer}}.](team.png)
 
-You chat with the {{orchestrator}}, which starts the {{planner}}, and the work goes on once you approve the {{plan}}. The {{implementer}} writes a small program that computes the skier's motion, a table of results, two figures, a slider page and a short written summary. The {{report writer}} then writes a Word report that answers the questions.
+You talk to the {{orchestrator}} and approve the {{plan}} from the {{planner}} before the {{implementer}} starts. The {{implementer}} writes the Python script that produces the table, two figures, and an interactive dashboard. The team also writes a short summary, and the {{report writer}} writes a Word report.
 
 ## What the formulas assume
 
-- The boat and the skier take the same time to go around, and the rope is straight, tight and weightless.
-- Along the water, only the rope's pull and the water's drag push on the skier, and the ski gives no sideways push.
-- The most the ski can push the skier up (lift capacity) grows with the square of the skier's speed.
-- These are simplifications, so the numbers do not predict real skiing.
+- Motion is planar and steady (zero tangential acceleration). The skier is modeled as a particle, and the rope is straight, horizontal, massless, and taut.
+- Only rope tension T and quadratic drag D = k v_s² (k = 2.0 N s²/m²) act horizontally, with no sideways edging force.
+- The ski's upward force equals the weight m g whenever the lift capacity c_L v_s² is at least m g (dimensional lift constant c_L = 10.0 N s²/m², g = 9.81 m/s²).
+- This idealized model illustrates circular-tow dynamics, not real skiing.
 
 ## What you need to run it
 
-A run stops when it has spent $3.
+The Python script runs offline with NumPy, SciPy, Matplotlib, and Plotly. A run stops when it has spent $3.
 
 ## What a good answer looks like
 
-- The numbers must be right. The {{verifier}} recomputes every number in the results table and on the slider page. Each must agree within half a percent. It also compares a case without water drag with a hand calculation.
-- The figures and the slider page must show those numbers and answer each question. The page must work without internet, fit a phone screen and use plain words with units written out.
-- The written summary must answer each question with numbers from the table. It must present the assumptions as simplifications, not as facts about real skiing. It ends by naming the AI model and saying that no outside or private data was used.
+- The {{verifier}} recomputes every table and dashboard value independently and compares the zero-drag case (k = 0) with the hand-derived solution. Values must agree within 0.5% relative, or within 0.01 absolute for table and zero-drag reference values below 1, and the planing status must match.
+- The figures and dashboard must plot the computed data and answer each question; the dashboard must work offline on a phone in plain words with written-out units.
+- The summary must answer each question with table values, state the sinking condition and the model's assumptions, and end by naming the AI model and the data used.
 
 ## What the team found
 
-Our sample run met all three points above, and a second, independent test at the Studio agreed.
+Our sample run passed all of the {{verifier}}'s checks, and our own later check confirmed every answer.
 
-In our starting case (the check case), the boat goes 14 meters per second (about 31 miles per hour), 40 meters from the center. It pulls an 80-kilogram skier on an 18-meter rope. Both take the same time to go around, and the skier's circle is bigger, 48.9 meters from the center. So the skier moves faster, at 17.1 meters per second. The rope pulls with a force of 757 newtons, about the weight of a 77-kilogram person. The skier's acceleration toward the center is 5.99 meters per second squared, about six tenths of a falling object's acceleration.
+In the baseline case (boat speed 14 m/s, boat path radius 40 m, rope length 18 m, skier mass 80 kg), the skier trails the boat by δ = 20.4° on a circle of radius R_s = 48.9 m, with v_s = 17.1 m/s, a_N = 5.99 m/s², and T = 757 N. Each sweep below varies one input from this case.
 
-- When the boat speeds up from 4 to 20 meters per second, the skier's speed, acceleration toward the center and rope pull all rise. The skier's speed goes from 4.9 to 24.4 meters per second, and the pull from 62 to 1,540 newtons. At boat speeds of 4 and 6 meters per second, the skier moves slower than 8.9 meters per second and sinks. From a boat speed of 8 meters per second up, the skier stays up.
-- A larger boat circle slows the skier and eases the rope's pull. When the boat's distance from the center (boat path radius) grows from 25 to 80 meters, the skier's speed falls from 19.8 to 15.0 meters per second. The rope's pull falls from 1,190 to 499 newtons. On a wider boat circle, the 18-meter rope adds a smaller share to the skier's circle. So the skier's speed comes closer to the boat's 14 meters per second.
-- A longer rope makes the skier a little faster and the pull a little stronger. From 10 to 22 meters of rope, the skier's speed rises from 16.0 to 17.5 meters per second. The pull rises from 684 to 782 newtons. In a real contest a shorter rope makes skiing harder, for reasons these simple formulas leave out.
-- A heavier skier goes faster and pulls harder on the rope. From 50 to 110 kilograms, the speed rises from 15.9 to 17.9 meters per second and the pull from 577 to 944 newtons. At a fixed speed, the water's drag does not depend on mass. A heavier skier needs a stronger pull toward the center. So the skier trails less far behind the boat and swings onto a wider circle. The speed needed to stay up rises from 7.0 to 10.4 meters per second.
-- The skier sinks when the lift capacity is less than the skier's weight. In the starting case, the ski can push up almost four times the skier's weight. The skier would sink only below a speed of 8.9 meters per second.
+- Raising v_b from 4 to 20 m/s increases v_s proportionally (4.9 to 24.4 m/s), while a_N and T grow as v_b² (T from 62 to 1,540 N). Of the tested boat speeds, 4 and 6 m/s leave v_s below the minimum planing speed v_min = 8.9 m/s, so the skier sinks; from 8 m/s up, the skier planes.
+- Raising R_b from 25 to 80 m lowers v_s (19.8 to 15.0 m/s): with L fixed at 18 m, R_s/R_b falls toward 1 and v_s approaches the boat's 14 m/s. The lower speed and larger R_s also reduce T (1,190 to 499 N) and a_N.
+- Lengthening L from 10 to 22 m slightly raises v_s (16.0 to 17.5 m/s), T (684 to 782 N), and a_N.
+- Raising m from 50 to 110 kg increases v_s (15.9 to 17.9 m/s), a_N, T (577 to 944 N), and the minimum planing speed (7.0 to 10.4 m/s). Because drag at fixed speed is mass-independent while heavier skiers need more centripetal force, δ shrinks and R_s grows.
+- The skier sinks when lift capacity c_L v_s² is below weight m g, that is, when v_s is below v_min = sqrt(m g / c_L). Every case in the R_b, L, and m sweeps stays above v_min.
 
-The {{verifier}} recomputed every number in the table and on the slider page and found no mismatch. It also checked a case a hand calculation can solve. With the water's drag set to zero, the skier sits straight out from the boat, 40 + 18 = 58 meters from the center. The speed grows with the circle's size: 14 × 58 / 40 = 20.3 meters per second. The team's program agreed.
+![Top views of the baseline case ("Starting case"), the 10 m rope, and the 25 m boat path radius: the short rope gives the lowest skier speed and rope tension, the tight turn the highest.](sample_1.png)
 
-![Top views of three cases show the boat as a square, the skier as a dot and the center O as a cross. Redrawn from the sample's saved data for phone reading.](sample_1.png)
+![Normal acceleration ("Acceleration toward the center") and rope tension ("Rope pull") rise with boat speed, rope length, and skier mass and fall with boat path radius; red crosses mark the boat speeds at which the skier sinks.](sample_2.png)
 
-![Each pair of plots shows one input's effect on acceleration toward the center (m/s², meters per second squared) and rope pull (N, newtons); red crosses mark sinking. Redrawn from the sample's saved data for phone reading.](sample_2.png)
-
-Below is the slider page from our test {{run}}. Its four sliders set the boat's speed, the boat's distance from the center, the rope length and the skier's mass. Each slider moves a dot on two plots. A list shows the numbers for your settings and says whether the skier stays up.
+Below is the interactive dashboard from our sample {{run}}.
