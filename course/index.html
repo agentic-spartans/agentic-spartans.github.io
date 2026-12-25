@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Course | Spartan Agentic AI Studio</title>
 <meta name="description" content="The videos and the course files of the Spartan Agentic AI Studio. Free to watch and reuse.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentic-spartans.github.io/course/">
+<meta property="og:title" content="Course | Spartan Agentic AI Studio">
+<meta property="og:description" content="The videos and the course files of the Spartan Agentic AI Studio. Free to watch and reuse.">
 <meta name="theme-color" content="#18453B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2318453B'/%3E%3Crect x='3' y='3' width='10' height='3' fill='%23fff'/%3E%3Crect x='3' y='8' width='2' height='5' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,10 +42,15 @@
   .videos li:nth-last-child(-n+2) { border-bottom: 4px solid var(--green); padding-bottom: 1.25rem; }
   @media (max-width: 47rem) { .videos li:nth-last-child(2) { border-bottom: 0; padding-bottom: 0; } }
   .videos .num { display: block; font-weight: 900; font-stretch: 62%; font-size: 2.5rem; line-height: 1; color: var(--green); }
-  .videos h3 { margin: .35rem 0 .3rem; font-weight: 800; font-stretch: 88%; font-size: 1.35rem; line-height: 1.2; }
+  .videos h3 { margin: 0; font-weight: 800; font-stretch: 88%; font-size: 1.35rem; line-height: 1.2; }
   .videos p { margin: 0; }
   .start-here { margin: -1rem 0 2rem; max-width: 46rem; }
-  .videos .slides { margin-top: .3rem; }
+  .start-here p { margin: 0; }
+  .start-here ol { margin: .5rem 0 1rem; padding-left: 1.4rem; }
+  .start-here ol > li { margin-bottom: .6rem; }
+  .start-here ol > li::marker { font-weight: 800; color: var(--green); }
+  .start-here ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+  .videos h3 a, .videos .slides a { display: inline-block; padding-block: 10px; }
   .vgroup { margin: 2rem 0 .4rem; font-weight: 800; font-stretch: 88%; font-size: 1.5rem; }
   .vgroup-lead { margin: 0 0 1.25rem; max-width: 46rem; }
   .videos .soon { color: #4A5A55; font-style: italic; }
@@ -97,16 +106,30 @@
 <main id="content" tabindex="-1">
   <div class="wrap">
     <h2>Videos</h2>
-    <p class="start-here"><b>Where to start:</b> MSU students, sign up first on the <a href="../">course front page</a> with Enroll in D2L; graduate students, postdocs, faculty and staff can instead choose Enroll in the shorter version there (about 3 hours, no project to hand in; practice with your own OpenRouter key is recommended, not required). Then watch <a href="#video-1">video 1</a>. To practice running a team, set up your computer with <a href="#video-2">video 2</a> (on Windows, with the <a href="windows/">Windows walkthrough</a>; on a Mac, first see <a href="#install">Mac installation</a>; on Linux, first see <a href="#linux">Linux installation</a> under Questions). What you type and the files the agents read go to OpenRouter and the model's maker, so use public or made-up material only.</p>
+    <div class="start-here">
+      <p><b>Where to start:</b></p>
+      <ol>
+        <li><b>MSU students,</b> sign up first on the <a href="../">course front page</a> with Enroll in D2L;<br><b>graduate students, postdocs, faculty and staff</b> can instead choose Enroll in the shorter version there (about 3 hours, no project to hand in; practice with your own OpenRouter key is recommended, not required).</li>
+        <li>Then watch <a href="#video-1">video 1</a>.</li>
+        <li>To practice running a team, set up your computer with <a href="#video-2">video 2</a>
+          <ul>
+            <li>on Windows, with the <a href="windows/">Windows walkthrough</a></li>
+            <li>on a Mac, first see <a href="#install">Mac installation</a></li>
+            <li>on Linux, first see <a href="#linux">Linux installation</a> under Questions</li>
+          </ul>
+        </li>
+      </ol>
+      <p>What you type and the files the agents read go to OpenRouter and the model's maker, so use public or made-up material only.</p>
+    </div>
     <ol class="videos" role="list">
-      <li id="video-1"><span class="num">1</span><h3><a href="https://mediaspace.msu.edu/media/t/1_isvdn48i">Why a team</a></h3><p>A chatbot, an agent that uses tools, and a small team that checks its own work.</p><p class="slides"><a href="slides/video01_why-a-team.pdf">Slides (PDF)</a></p></li>
-      <li id="video-2"><span class="num">2</span><h3><a href="https://mediaspace.msu.edu/media/t/1_2mfxu8ig">Setup, first run and the team files</a></h3><p>Install OpenCode, add your key, run the simple team and look inside its files.</p><p class="slides"><a href="slides/video02_setup.pdf">Slides (PDF)</a></p></li>
-      <li id="video-3"><span class="num">3</span><h3><a href="https://mediaspace.msu.edu/media/t/1_wbegbfar">The full team</a></h3><p>An orchestrator and five roles take one job from plan to report.</p><p class="slides"><a href="slides/video03_full-team.pdf">Slides (PDF)</a></p></li>
-      <li id="video-4"><span class="num">4</span><h3><a href="https://mediaspace.msu.edu/media/t/1_mu30olx4">Design your team</a></h3><p>Pick a job worth a team, choose its layers and decide where you step in.</p><p class="slides"><a href="slides/video04_design-your-team.pdf">Slides (PDF)</a></p></li>
-      <li id="video-5"><span class="num">5</span><h3><a href="https://mediaspace.msu.edu/media/t/1_98p15qjl">Design your checks</a></h3><p>How the verifier decides the work is done: checks by code, by a source, and by your taste.</p><p class="slides"><a href="slides/video05_design-your-checks.pdf">Slides (PDF)</a></p></li>
-      <li id="video-6"><span class="num">6</span><h3><a href="https://mediaspace.msu.edu/media/t/1_9esax8zz">Tools</a></h3><p>Kinds of tools, what a skill is made of, and how to make your own.</p><p class="slides"><a href="slides/video06_tools.pdf">Slides (PDF)</a></p></li>
-      <li id="video-7"><span class="num">7</span><h3><a href="https://mediaspace.msu.edu/media/t/1_lliljrbz">Example projects</a></h3><p>Two teams from the problem bank, and what to settle before you build one.</p><p class="slides"><a href="slides/video07_example-projects.pdf">Slides (PDF)</a></p></li>
-      <li id="video-8"><span class="num">8</span><h3><a href="https://mediaspace.msu.edu/media/t/1_c2iyooon">Build your project</a></h3><p>A team built by hand on camera from the starter team for a new job, then run small and steered while it works.</p><p class="slides"><a href="slides/video08_build-your-project.pdf">Slides (PDF)</a></p></li>
+      <li id="video-1"><span class="num">1</span><h3><a href="https://mediaspace.msu.edu/media/t/1_isvdn48i">Why a team</a></h3><p>A chatbot, an agent that uses tools, and a small team that checks its own work.</p><p class="slides"><a href="slides/video01_why-a-team.pdf">Slides (PDF)<span class="vh"> for video 1</span></a></p></li>
+      <li id="video-2"><span class="num">2</span><h3><a href="https://mediaspace.msu.edu/media/t/1_2mfxu8ig">Setup, first run and the team files</a></h3><p>Install OpenCode, add your key, run the simple team and look inside its files.</p><p class="slides"><a href="slides/video02_setup.pdf">Slides (PDF)<span class="vh"> for video 2</span></a></p></li>
+      <li id="video-3"><span class="num">3</span><h3><a href="https://mediaspace.msu.edu/media/t/1_wbegbfar">The full team</a></h3><p>An orchestrator and five roles take one job from plan to report.</p><p class="slides"><a href="slides/video03_full-team.pdf">Slides (PDF)<span class="vh"> for video 3</span></a></p></li>
+      <li id="video-4"><span class="num">4</span><h3><a href="https://mediaspace.msu.edu/media/t/1_mu30olx4">Design your team</a></h3><p>Pick a job worth a team, choose its layers and decide where you step in.</p><p class="slides"><a href="slides/video04_design-your-team.pdf">Slides (PDF)<span class="vh"> for video 4</span></a></p></li>
+      <li id="video-5"><span class="num">5</span><h3><a href="https://mediaspace.msu.edu/media/t/1_98p15qjl">Design your checks</a></h3><p>How the verifier decides the work is done: checks by code, by a source, and by your taste.</p><p class="slides"><a href="slides/video05_design-your-checks.pdf">Slides (PDF)<span class="vh"> for video 5</span></a></p></li>
+      <li id="video-6"><span class="num">6</span><h3><a href="https://mediaspace.msu.edu/media/t/1_9esax8zz">Tools</a></h3><p>Kinds of tools, what a skill is made of, and how to make your own.</p><p class="slides"><a href="slides/video06_tools.pdf">Slides (PDF)<span class="vh"> for video 6</span></a></p></li>
+      <li id="video-7"><span class="num">7</span><h3><a href="https://mediaspace.msu.edu/media/t/1_lliljrbz">Example projects</a></h3><p>Two teams from the problem bank, and what to settle before you build one.</p><p class="slides"><a href="slides/video07_example-projects.pdf">Slides (PDF)<span class="vh"> for video 7</span></a></p></li>
+      <li id="video-8"><span class="num">8</span><h3><a href="https://mediaspace.msu.edu/media/t/1_c2iyooon">Build your project</a></h3><p>A team built by hand on camera from the starter team for a new job, then run small and steered while it works.</p><p class="slides"><a href="slides/video08_build-your-project.pdf">Slides (PDF)<span class="vh"> for video 8</span></a></p></li>
     </ol>
 
     <h2 id="faq">Questions</h2>
@@ -128,5 +151,20 @@
   </div>
 </footer>
 <script>(function () { var d = document.querySelector(".dock"); if (!d) return; function f() { document.documentElement.style.setProperty("--dock", d.offsetHeight + "px"); } f(); if (document.fonts) document.fonts.ready.then(f); if (window.ResizeObserver) new ResizeObserver(f).observe(d); else window.addEventListener("resize", f); })();</script>
+<script>
+  // A link to a question opens its answer, also when the same link is clicked again.
+  (function () {
+    function show() {
+      var d = document.getElementById(location.hash.slice(1));
+      if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView(); }
+    }
+    window.addEventListener("hashchange", show);
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a");
+      if (a && a.hash && a.href === location.href) show();
+    });
+    show();
+  })();
+</script>
 </body>
 </html>
