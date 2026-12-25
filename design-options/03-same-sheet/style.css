@@ -8,8 +8,8 @@ ul { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 3px; }
 h1 .line { display: block; }
-h1, h2, .who { text-wrap: balance; }
-p, li, figcaption { text-wrap: pretty; }
+h1, h2 { text-wrap: balance; }
+p, li, figcaption, .who { text-wrap: pretty; }
 .brief p + p, .brief p + ul { margin-top: 1rem; }
 main:focus { outline: none; }
 .enroll, .go, .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; text-decoration: none; }
