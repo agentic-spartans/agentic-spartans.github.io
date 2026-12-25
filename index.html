@@ -226,7 +226,10 @@
   }
 
   @media (max-width: 760px) {
-    .hero .wrap { min-height: 0 !important; grid-template-rows: auto auto auto; gap: 3rem; }
+    /* Both enroll buttons come before the course description, so they fit in a phone's first screen */
+    .hero .wrap { min-height: 0 !important; grid-template-rows: none; gap: 1.5rem; reading-flow: grid-order; }
+    .headline { display: contents; }
+    .lede { order: 1; margin-top: 0; }
     body { font-size: 1.0625rem; }
     .work-grid { grid-template-columns: 1fr; }
     .facts-band .wrap { padding-inline: 0; }
