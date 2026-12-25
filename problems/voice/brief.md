@@ -8,47 +8,46 @@ Model: GPT-6 Luna, high reasoning effort
 
 ## The problem
 
-Speech-language pathologists treat voice problems, and they measure a voice from its recordings. A computer made four recordings for a made-up student: a held "ah", written /a/, a passage read aloud, and two "ah" glides, one up and one down. We want each recording's pitch in hertz (Hz), or vibrations per second; the free program Praat measures it, searching only a set range, usually 75 to 600 Hz.
+Speech-language pathologists use recordings to assess voice function when evaluating and treating voice disorders. Four synthetic recordings represent a simulated student's tasks: a sustained /a/, a wordless proxy for passage reading (voiced stretches with an intonation contour), and ascending and descending pitch glides on /a/. The {{agent team}} measures fundamental frequency (F0) in Hz with Praat's autocorrelation method (default range 75 to 600 Hz in the version used), excludes tracking errors, and compares the results with published reference groups matched by age, sex, language, and task type.
 
-![Each panel shows pitch, written F0, in Hz against time; the held "ah" is measured in its shaded window, where it breaks briefly. Praat's usual range, marked default, is enough for the reading, but both glides climb above 600 Hz.](sketch.png)
+![Fundamental frequency (F0) in Hz over time: the sustained /a/ has a phonation break in its shaded window, the reading stays within Praat's 75 to 600 Hz range (marked default), and both glides pass 600 Hz.](sketch.png)
 
 ## What we want to find out
 
-- How does the average pitch of the held "ah" compare with that of the reading?
-- Which of these two recordings varies more in pitch, and what might explain the difference?
-- What are the lowest and highest pitches in the reading, in each glide and in both glides, leaving out places Praat got wrong?
-- Which published study, if any, measured a group of people with the student's age, sex, language and recording task?
-- How do the student's measurements compare with that study's values, and what might explain any difference?
+- How does mean F0 compare between sustained /a/ and the reading?
+- Which task varies more in F0, sustained /a/ or the reading, and what might explain it?
+- Excluding tracking errors, what are the lowest and highest F0 in the reading, in each glide, and across both glides?
+- For each measure we compare, which published reference group, if any, matches the student and the task type?
+- How do the results compare with that group's published values, and why might they differ?
 
 ## What the agent team does
 
-![You talk to the {{orchestrator}}, and the {{planner}} writes a {{plan}} that you approve before the {{implementer}} starts. The {{reviewer}} and the {{verifier}} send mistakes back to the {{implementer}}, and the {{report writer}} brings the report to you.](team.png)
+![You talk to the {{orchestrator}} and approve the {{planner}}'s {{plan}} before the {{implementer}} starts. The {{reviewer}} and {{verifier}} send problems back to the {{implementer}}. The {{report writer}} sends you the report.](team.png)
 
-An {{agent team}} is a set of {{agents}}, AI models that each do one job. The {{implementer}} runs Praat on each recording, leaves out wrong values, works out the pitch numbers and finds published values to compare. The {{verifier}} measures the recordings again on its own and judges the work on the three points below, and the {{report writer}} then writes your Word report.
+The {{implementer}} runs Praat through Python (praat-parselmouth), excludes tracking errors, and finds matching published reference groups; the {{verifier}} measures each recording independently, and the {{report writer}} writes your Word report. A run stops when it has spent $3.
 
 ## What the recordings are and what a comparison can say
 
-- The made-up student is a 22-year-old woman who grew up speaking American English.
-- The held "ah" was made at a steady 188.0 Hz, with one voice break, where the voice stops vibrating evenly.
-- The reading rises and falls like speech but has no words.
-- A comparison with one group is not a diagnosis, and a close value does not prove a healthy voice.
+- The simulated student is a 22-year-old female native speaker of American English.
+- The sustained /a/ was synthesized at a constant 188.0 Hz, with cycle-to-cycle perturbation and a phonation break; it is analyzed from 1.0 to 3.0 s.
+- Comparing synthetic signals with one reference group is not a diagnosis, and a value near the group's mean does not prove a healthy voice.
 
 ## What a good answer looks like
 
-- The measurements are right. The held "ah" comes within 1.0 Hz of the 188.0 Hz it was made at. Every number matches the {{verifier}}'s own measurement within a small allowance. Each recording's picture shows any wrong values left out.
-- Every comparison uses a real published group with the student's age, sex, language and kind of task. Its numbers are copied exactly, and the distance from its average is worked out correctly. When no group matches, the answer says so.
-- The team delivers its code, tables, a picture of each recording and a summary. The summary answers the five questions from the tables and marks its assumptions. It makes no diagnosis and says AI did the work on made-up recordings.
+- The sustained /a/ has a mean F0 within 1.0 Hz of 188.0 Hz and an SD below 3.0 Hz. The {{verifier}} reruns the code, and its own measurements must match every mean F0 within 2% or 2 Hz, whichever is larger, and every SD and extremum within a set tolerance. Erroneous frames are excluded and marked; clipped contours are resolved by widening the pitch range.
+- Each measure we compare has a matching published reference group or is marked as having no reference. The {{verifier}} checks that reference means and SDs are copied exactly, that z-scores agree within 0.02 and semitone differences (F0 means and extrema only) within 0.1, and that each value with a reference is correctly placed within or outside two SDs.
+- The team delivers code, tables, figures, and a summary that answers all five questions, marks its assumptions, makes no diagnosis, and states that AI analyzed synthetic recordings of a simulated student.
 
 ## What the team found
 
-The {{verifier}} passed the answer on all three points. Two small slips in the notes change no measurement or comparison: some combined table rows leave out some settings, and the {{verifier}}'s notes count six unmatched measurements instead of four.
+Our sample run passed all of the {{verifier}}'s checks.
 
-- The held "ah" averages 188.2 Hz over seconds 1 to 3, the stretch used for measuring. During its voice break, Praat reported 24 wrong values far above the voice, which the team left out. The reading averages 195.7 Hz, 7.6 Hz higher (worked out before rounding).
-- The reading varies far more. The spread within a recording is how far its values typically sit from their average. It is 35.1 Hz for the reading and 1.0 Hz for the held "ah". The team suggests, without testing it, that speech rising and falling causes this.
-- The reading runs from 125.4 to 256.6 Hz. The glide up runs from 164.6 to 661.9 Hz, and the glide down from 149.3 to 641.3 Hz. So both glides together span 149.3 to 661.9 Hz. Above the top of its range, Praat counted only every second vibration and reported about half the true pitch. So the team widened the range to 50 to 1200 Hz.
-- One group matched, 104 women aged 18 to 27 who learned English as young children, from a 2016 thesis by Goy. Their held "ah" averages 251 Hz, and their reading 208 Hz. Within one reading, their pitch has an average spread of 45 Hz. The thesis has no glides, but the task rules count a highest held note as the same kind of task as a glide's top. So the team compared both glide tops with the group's highest held note, 517 Hz. No group matched the reading's lowest and highest pitches or the glide bottoms.
-- For the held "ah", the spread between people in the group is 28 Hz. Our 188.2 Hz sits 2.24 of these spreads below their average. 251 minus 188.2 is 62.8, and 62.8 divided by 28 is 2.24. Beyond 2 spreads counts as outside the group's usual range, and the other compared measurements fall within it. The held "ah" was made at 188 Hz on purpose, so outside here means lower than this group, not a diagnosis. Differences may come from our short computer-made recording and from comparing glides with held notes.
+- The reading has a higher mean F0 than the sustained /a/ (195.7 versus 188.2 Hz), a difference of 7.6 Hz (from unrounded means) or 0.7 semitones. The sustained /a/ mean excludes 24 erroneously high frames in the phonation break.
+- The reading varies far more (SD 35.1 versus 1.0 Hz); the team suggests speech-like intonation as a possible explanation, not a measured cause.
+- F0 spans 125.4 to 256.6 Hz in the reading, 164.6 to 661.9 Hz in the ascending glide, and 149.3 to 641.3 Hz in the descending glide (149.3 to 661.9 Hz across both). In the glides, Praat made octave-halving errors where the true F0 exceeded the 600 Hz ceiling, so the team widened their pitch range (50 to 1200 Hz).
+- One group matched: 104 women aged 18 to 27 who learned English as young children (Goy's 2016 thesis, Table 2.5). The thesis has no glides, so the glide maxima are compared with the group's mean maximum F0 on vowels sustained at the highest pitch; both mark the top of the phonational range. No group matched the reading extrema or the glide minima.
+- Only the mean F0 of the sustained /a/ falls outside two SDs of Goy's group: 188.2 Hz against a group mean of 251 Hz (SD 28 Hz), z = -2.24. A value outside two SDs is a reason to look closer, not a diagnosis; here 188.0 Hz was set by design. The other compared values fall inside: the reading mean (group mean 208 Hz, SD 19 Hz), the F0 SD within the reading (group mean 45 Hz, SD 9 Hz), and both glide maxima (group mean 517 Hz, SD 124 Hz). Differences may reflect the wordless synthetic reading, single analysis windows where the thesis averaged trials, and comparing glides with sustained vowels.
 
-![In our test run, the held "ah" stays near 188 Hz in the shaded seconds 1 to 3, and the orange crosses are the 24 left-out values of the voice break. Redrawn from the sample's saved data for phone reading.](sample_1.png)
+![The sustained /a/ stays near 188 Hz in the shaded 1.0 to 3.0 s window; orange crosses mark 24 frames excluded in the phonation break ("voice break").](sample_1.png)
 
-![In our test run, the glide up rises from 164.6 to 661.9 Hz, past the dashed line at 600 Hz, the top of Praat's usual range, and nothing was left out. Redrawn from the sample's saved data for phone reading.](sample_2.png)
+![The ascending glide rises from 164.6 to 661.9 Hz, past the dashed line at the default 600 Hz ceiling, with no frames excluded.](sample_2.png)
