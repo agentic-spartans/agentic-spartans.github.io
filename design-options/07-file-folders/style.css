@@ -1,0 +1,117 @@
+@font-face { font-family: "Libre Franklin"; src: url("fonts/LibreFranklin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body, h1, h2, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 3px; }
+h1 .line { display: block; }
+h1, h2 { text-wrap: balance; }
+p, li, figcaption, .who { text-wrap: pretty; }
+.brief p + p, .brief p + ul { margin-top: 1rem; }
+main:focus { outline: none; }
+.enroll, .go, .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; text-decoration: none; }
+.course-term { text-decoration: underline dotted 2px; text-underline-offset: 4px; }
+.skip { position: absolute; left: 8px; top: -100px; z-index: 9; padding: 12px 16px; background: #fff; color: #000; font-weight: 700; }
+.skip:focus { top: 8px; }
+.instructors b, .crumbs a { display: inline-block; }
+.instructors b a, .crumbs a, .sponsor a { display: inline-block; padding-block: 10px; }
+.instructors b { display: block; }
+.run-details dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 20px; }
+.run-details dt { font-weight: 700; }
+code { font-size: .95em; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* 07 File folders: what is written on the tab says who or what is inside */
+:root { --desk: #38393D; --ink: #1C1D1F; --green: #A6D3B4; --yellow: #F7D679; --pink: #F5B5B0; --blue: #AECDEB; --r: 12px; }
+body { background: var(--desk); color: var(--ink); font: 450 1.0625rem/1.5 "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif; }
+.wrap { max-width: 76rem; margin-inline: auto; padding-inline: clamp(12px, 4vw, 48px); }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+.name, .landing h1, .crumbs, .course-note, .run-details, .problem footer { color: #fff; }
+.crumbs :focus-visible, .course-note :focus-visible, .problem footer :focus-visible { outline-color: #fff; }
+.name { font-weight: 700; padding-top: 12px; }
+h1 { font-weight: 850; font-size: clamp(2.4rem, 11vw, 3rem); line-height: .98; letter-spacing: -.045em; }
+.landing h1 { margin-top: 4px; }
+
+/* A choice is a folder: the tab names the audience */
+.choices { margin-top: 12px; }
+.choice { display: flex; flex-direction: column; position: relative; }
+.choice-s { --c: var(--green); } .choice-g { --c: var(--yellow); margin-top: -40px; }
+.choice p { display: flex; flex-direction: column; flex: 1; }
+.who { align-self: flex-start; background: var(--c); border-radius: var(--r) var(--r) 0 0; padding: 11px 18px 4px; font-weight: 800; font-size: 1.32rem; line-height: 1.12; letter-spacing: -.025em; }
+.choice-g .who { align-self: flex-end; max-width: 19.5rem; }
+.what { flex: 1; background: var(--c); border-radius: 0 var(--r) var(--r) var(--r); padding: 7px 18px 78px; line-height: 1.35; }
+.choice-g .what { border-radius: var(--r) 0 var(--r) var(--r); padding-top: 10px; }
+.enroll, .button, .go { background: var(--ink); color: #fff; font-weight: 750; font-size: 1.15rem; line-height: 1.1; padding: 14px 20px; border-radius: 6px; }
+.enroll:hover, .button:hover, .go:hover { background: #fff; color: var(--ink); }
+.enroll { position: relative; margin: -64px 18px 16px; }
+.enroll:focus-visible { outline: 3px solid #fff; outline-offset: -8px; } .enroll:hover:focus-visible { outline-color: var(--ink); }
+.choice-s .what { padding-bottom: 114px; } .choice-s .enroll { margin: -100px 18px 52px; }
+.sheet { background: #fff; padding: 20px 18px 22px; margin-top: 14px; }
+.go { margin-top: 16px; } .go span { margin-left: .5em; }
+
+/* The stack: every section is a folder, its heading is the tab, and it covers the end of the one before */
+.stack { padding-top: 84px; }
+.stack > section { position: relative; background: var(--c); border-radius: var(--r); padding: 26px 18px 112px; }
+.stack > section > h2 { position: absolute; bottom: calc(100% - 13px); left: 0; max-width: 92%; background: var(--c); border-radius: var(--r) var(--r) 0 0; padding: 12px 20px 14px; }
+h2 { font-weight: 850; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.05; letter-spacing: -.035em; }
+.work { --c: var(--blue); } .facts-band { --c: var(--pink); } .instructors { --c: #fff; }
+.stack > .facts-band { padding-bottom: 32px; margin-top: -60px; }
+.stack > .instructors { padding-bottom: 28px; }
+/* The team: your folder on top, five behind it with only their tabs showing */
+.team { display: flex; flex-direction: column; }
+.director { background: var(--ink); color: #fff; border-radius: var(--r); padding: 16px 20px 18px; }
+.director b { display: block; font-weight: 850; font-size: 3rem; line-height: .95; letter-spacing: -.045em; }
+.roles { display: grid; margin-top: 12px; border-radius: 0 0 var(--r) var(--r); }
+.roles li { font-weight: 800; font-size: 1.35rem; line-height: 1.1; letter-spacing: -.02em; width: fit-content; min-width: 10rem; background: #fff; border-radius: var(--r) var(--r) 0 0; padding: 13px 20px 12px; box-shadow: 0 0 0 2px var(--ink); margin-left: calc(var(--i) * 9%); }
+.roles li:nth-child(1) { --i: 0; } .roles li:nth-child(2) { --i: 1; } .roles li:nth-child(3) { --i: 2; } .roles li:nth-child(4) { --i: 3; } .roles li:nth-child(5) { --i: 4; }
+.doing { display: grid; gap: 18px; margin-top: 30px; font-size: 1.15rem; line-height: 1.4; } .doing b { font-weight: 800; }
+.facts { display: grid; gap: 14px; font-weight: 800; font-size: 1.3rem; line-height: 1.15; letter-spacing: -.02em; }
+.instructors ul { display: grid; gap: 14px; }
+.landing footer { padding-bottom: 24px; } .landing footer .sponsor { color: #fff; margin-top: 16px; } .landing footer .sponsor :focus-visible { outline-color: #fff; }
+
+/* Problem page */
+.crumbs { font-weight: 700; padding-top: 4px; } .crumbs span { margin-inline: 10px; }
+.cover { background: #fff; padding: 22px 18px 18px; border-radius: var(--r); margin-top: 6px; display: grid; gap: 20px; }
+.problem h1 { font-size: clamp(2.6rem, 5.6vw, 4.8rem); }
+.meta { margin-top: 12px; font-size: 1.1rem; } .actions { margin-top: 18px; }
+.cartoon { width: 100%; }
+.course-note { margin-top: 20px; }
+.problem .stack > section { margin-top: 0; }
+.problem .stack > section:nth-child(4n+1) { --c: var(--yellow); } .problem .stack > section:nth-child(4n+2) { --c: var(--blue); } .problem .stack > section:nth-child(4n+3) { --c: var(--green); } .problem .stack > section:nth-child(4n) { --c: var(--pink); }
+.problem .stack > section:last-child { padding-bottom: 36px; }
+.brief section > p, .brief section > ul { max-width: 46rem; }
+.brief ul { display: grid; gap: 14px; }
+.brief li + li { border-top: 2px solid var(--ink); padding-top: 14px; }
+figure { background: #fff; padding: 10px; margin-block: 20px; max-width: 58rem; }
+figure:has(img[src*="sample"]) { max-width: 40rem; }
+figure img { width: 100%; }
+figcaption { padding: 12px 6px 4px; max-width: 46rem; font-size: 1rem; line-height: 1.45; }
+.get { margin-top: 28px; background: #fff; padding-block: 32px; }
+.get b { display: block; font-weight: 850; font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.04em; line-height: 1; margin-bottom: 10px; }
+.get p { max-width: 46rem; margin-bottom: 20px; }
+.run-details { padding-block: 28px 8px; } .run-details .wrap { max-width: 76rem; } .run-details p { margin-top: 12px; } .run-details h2 { margin-bottom: 8px; }
+.problem footer { padding-bottom: 24px; }
+
+@media (min-width: 800px) {
+  body { font-size: 1.125rem; }
+  .name { padding-top: 24px; font-size: 1.2rem; }
+  .landing h1 { font-size: clamp(3.4rem, 7.2vw, 6.2rem); margin-top: 8px; } .landing h1 .line { display: inline; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; align-items: end; }
+  .choice-g { margin: 0; } .choice-s { height: 100%; justify-content: flex-end; } .choice-s p { flex: 0 1 auto; }
+  .choice-g .who { align-self: flex-start; max-width: 90%; }
+  .who { font-size: clamp(1.3rem, 2.15vw, 1.95rem); padding: 16px 28px 6px; }
+  .what, .choice-g .what, .choice-s .what { border-radius: 0 var(--r) var(--r) var(--r); padding: 14px 28px 116px; font-size: 1.25rem; min-height: 14rem; }
+  .enroll, .choice-s .enroll { margin: -92px 28px 28px; min-height: 64px; font-size: 1.35rem; }
+  .sheet { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding: 24px 28px; margin-top: 24px; } .lede { max-width: 48rem; } .go { margin: 0; }
+  .stack { padding-top: 104px; } .stack > section { padding: 36px 40px 128px; }
+  .stack > section > h2 { padding: 16px 28px 16px; }
+  .stack > section:nth-child(3n+2) > h2 { left: 26%; } .stack > section:nth-child(3n) > h2 { left: 52%; max-width: 48%; }
+  .work { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; } .doing { margin: 0; align-content: center; font-size: 1.25rem; gap: 24px; }
+  .stack > .facts-band { padding: 36px 40px; } .facts { grid-template-columns: .8fr 1fr 1.3fr 1.7fr; gap: 32px; }
+  .stack > .instructors { padding-bottom: 36px; } .instructors ul { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .cover { grid-template-columns: 5fr 6fr; gap: 40px; padding: 28px 28px 28px 40px; align-items: center; }
+  .get .wrap { display: flex; align-items: center; justify-content: space-between; gap: 48px; } .get p { margin: 0; } .get .button { flex: none; }
+}
