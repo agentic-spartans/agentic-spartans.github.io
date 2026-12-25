@@ -15,6 +15,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
 <style>
+  /* Stand-in while Archivo loads, or if it never does: a system bold scaled to Archivo's width, so lines break the same */
+  @font-face { font-family: "Archivo Stand-in"; font-weight: 700 900; font-stretch: 62%; size-adjust: 73%; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); }
+  @font-face { font-family: "Archivo Stand-in"; font-weight: 700 900; font-stretch: 75% 100%; size-adjust: 92%; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); }
+  h1, .hero .enroll, .dock .go { font-family: "Archivo", "Archivo Stand-in", "Helvetica Neue", Arial, sans-serif; }
   :root {
     --green: #18453B;
     --green-deep: #0F2E27;
@@ -44,7 +48,6 @@
   .hero .wrap {
     min-height: min(100svh, 60rem);
     display: grid;
-    grid-template-rows: auto 1fr auto;
     padding-block: clamp(20px, 4vw, 40px) clamp(32px, 6vw, 64px);
     gap: 2rem;
   }
@@ -67,7 +70,7 @@
   }
   h1 .line { display: block; }
   .lede {
-    margin: clamp(1.75rem, 3vw, 2.75rem) 0 0;
+    margin: 0;
     max-width: 40rem;
     font-size: clamp(1.2rem, 2vw, 1.6rem);
     line-height: 1.5;
@@ -77,6 +80,10 @@
   .also { flex: 0 0 100%; margin-top: .75rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, .35); }
   .also.first { margin-top: 0; padding-top: 0; border-top: 0; }
   .also p { margin: 0 0 1rem; max-width: 40rem; font-size: 1.15rem; line-height: 1.45; }
+  @media (min-width: 761px) {
+    .hero-foot { align-items: stretch; gap: clamp(28px, 5vw, 64px); }
+    .also { flex: 1 1 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; margin-top: 0; padding-top: 0; border-top: 0; }
+  }
 
   /* Enroll control */
   .enroll {
@@ -226,10 +233,8 @@
   }
 
   @media (max-width: 760px) {
-    /* Both enroll buttons come before the course description, so they fit in a phone's first screen */
-    .hero .wrap { min-height: 0 !important; grid-template-rows: none; gap: 1.5rem; reading-flow: grid-order; }
-    .headline { display: contents; }
-    .lede { order: 1; margin-top: 0; }
+    .hero .wrap { min-height: 0 !important; gap: 1.5rem; }
+    h1 { font-size: 14vw; }
     body { font-size: 1.0625rem; }
     .work-grid { grid-template-columns: 1fr; }
     .facts-band .wrap { padding-inline: 0; }
@@ -238,6 +243,14 @@
     .facts li:nth-child(2n) { border-right: 0; }
     .close .wrap { flex-direction: column; align-items: flex-start; }
     .instructors ul { grid-template-columns: 1fr; }
+  }
+  /* Short phones: tighter, so both enroll buttons stay above the fixed bar */
+  @media (max-width: 760px) and (max-height: 640px) {
+    .hero .wrap { padding-top: 14px; gap: .75rem; }
+    .hero-foot { gap: .75rem; }
+    .also { margin-top: 0; padding-top: .75rem; }
+    .also p { margin-bottom: .6rem; font-size: 1.0625rem; line-height: 1.4; }
+    .hero .enroll { padding-block: .85rem; }
   }
 </style>
 <!-- analytics -->
@@ -258,7 +271,6 @@
     <p class="name">Spartan Agentic AI Studio</p>
     <div class="headline">
       <h1><span class="line">Direct a team</span> <span class="line">of AI agents.</span></h1>
-      <p class="lede">A free, self-paced online course for anyone at MSU: build a small team of AI agents, check its work, and point it at a problem from your own field. Running the teams needs a Mac, Windows or Linux computer; on a Chromebook, iPad or phone you can still <a href="course/">watch the videos</a>. The videos and course files are open to anyone.</p>
     </div>
     <div class="hero-foot">
       <div class="also first">
@@ -270,6 +282,7 @@
         <a class="enroll" href="https://apps.d2l.msu.edu/selfenroll/course/2769339" aria-label="Enroll in the shorter version, for graduate students, postdocs, faculty and staff">Enroll in the shorter version</a>
       </div>
     </div>
+    <p class="lede">A free, self-paced online course for anyone at MSU: build a small team of AI agents, check its work, and point it at a problem from your own field. Running the teams needs a Mac, Windows or Linux computer; on a Chromebook, iPad or phone you can still <a href="course/">watch the videos</a>. The videos and course files are open to anyone.</p>
   </div>
 </header>
 
