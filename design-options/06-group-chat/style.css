@@ -1,0 +1,115 @@
+@font-face { font-family: "Figtree"; src: url("fonts/Figtree.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body, h1, h2, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 3px; }
+h1 .line { display: block; }
+h1, h2 { text-wrap: balance; }
+p, li, figcaption, .who { text-wrap: pretty; }
+.brief p + p, .brief p + ul { margin-top: 1rem; }
+main:focus { outline: none; }
+.enroll, .go, .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; text-decoration: none; }
+.course-term { text-decoration: underline dotted 2px; text-underline-offset: 4px; }
+.skip { position: absolute; left: 8px; top: -100px; z-index: 9; padding: 12px 16px; background: #fff; color: #000; font-weight: 700; }
+.skip:focus { top: 8px; }
+.instructors b, .crumbs a { display: inline-block; }
+.instructors b a, .crumbs a, .sponsor a { display: inline-block; padding-block: 10px; }
+.instructors b { display: block; }
+.run-details dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 20px; }
+.run-details dt { font-weight: 700; }
+code { font-size: .95em; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* 06 Group chat: you message the team, the team answers. Blue is you */
+:root { --you: #1746D1; --plum: #7A1553; --bg: #E1E9F4; --ink: #111A2E; }
+body { background: var(--bg); color: var(--ink); font: 450 1.0625rem/1.45 Figtree, "Segoe UI", system-ui, sans-serif; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+.side { background: #fff; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 14px; }
+.name { font-weight: 800; line-height: 1.15; text-wrap: balance; }
+.go { font-weight: 700; line-height: 1.12; color: var(--you); border: 2px solid var(--you); border-radius: 24px; padding: 6px 16px; text-wrap: balance; }
+.go:hover { background: var(--you); color: #fff; } .go span { margin-left: 8px; }
+.thread { padding-inline: 14px; max-width: 66rem; }
+.opening { padding-top: 12px; display: grid; gap: 10px; }
+
+/* Bubbles: sent on the right in blue, received on the left in white */
+h1, .director, .get .wrap { background: var(--you); color: #fff; border-radius: 26px 26px 6px 26px; }
+.choice, .lede, .doing li, .roles span, .instructors li, .brief p, .brief li, figure, .meta, .run-details .wrap { background: #fff; border-radius: 22px 22px 22px 6px; }
+h1 { justify-self: end; font-weight: 800; font-size: clamp(2.05rem, 8.8vw, 2.6rem); line-height: 1.02; letter-spacing: -.03em; padding: 13px 20px 15px; }
+.choices { display: grid; gap: 10px; }
+.choice { overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+.choice p { padding: 13px 18px 12px; }
+.who { display: block; font-weight: 800; font-size: 1.35rem; line-height: 1.12; letter-spacing: -.015em; }
+.choice-s .who { color: var(--you); } .choice-g .who { color: var(--plum); }
+.what { display: block; margin-top: 4px; line-height: 1.35; }
+.enroll { color: #fff; font-weight: 800; font-size: 1.15rem; line-height: 1.1; min-height: 52px; padding: 10px 18px; }
+.choice-s .enroll { background: var(--you); } .choice-g .enroll { background: var(--plum); }
+.enroll:hover, .button:hover { filter: brightness(.8); }
+.enroll:focus-visible { outline-color: #fff; outline-offset: -8px; }
+.lede { padding: 14px 18px; }
+
+section, .brief { margin-top: 48px; }
+h2 { font-weight: 800; font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.08; letter-spacing: -.025em; margin-left: 8px; }
+.team { margin-top: 16px; display: grid; gap: 12px; }
+.director { justify-self: end; padding: 14px 24px 16px; }
+.director b { display: block; font-weight: 800; font-size: 2.4rem; line-height: 1; letter-spacing: -.03em; } .director span { font-size: 1.1rem; }
+.roles { display: grid; gap: 10px; }
+.roles li { --c: #0B7A64; display: flex; align-items: flex-end; gap: 10px; font-weight: 700; font-size: 1.3rem; line-height: 1.1; }
+.roles span { padding: 13px 20px 14px; }
+.roles li::before { content: ""; flex: none; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle 4px at 34% 46%, #fff 96%, transparent), radial-gradient(circle 4px at 66% 46%, #fff 96%, transparent), var(--c); }
+.roles li:nth-child(2) { --c: #C2410C; } .roles li:nth-child(3) { --c: #7A1553; } .roles li:nth-child(4) { --c: #3A5A00; } .roles li:nth-child(5) { --c: #4B3FB5; }
+.doing { margin-top: 28px; display: grid; gap: 10px; }
+.doing li { padding: 14px 18px; font-size: 1.125rem; } .doing b { font-weight: 800; }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.facts li { background: #C9D6EA; border-radius: 99px; padding: 10px 20px; font-weight: 700; line-height: 1.3; text-align: center; }
+.facts li:last-child { border-radius: 24px; }
+footer { padding-bottom: 28px; margin-top: 48px; }
+.instructors { margin: 0; } .instructors h2 { font-size: 1.6rem; }
+.instructors ul { display: grid; gap: 10px; margin-top: 12px; }
+.instructors li { padding: 6px 18px 14px; } .instructors b { font-weight: 800; }
+.sponsor { margin-top: 20px; margin-left: 8px; }
+
+/* Problem page */
+.crumbs { font-weight: 700; } .crumbs span { margin-inline: 8px; }
+.cartoon { border-radius: 22px 22px 22px 6px; width: 100%; border: 6px solid #fff; }
+.meta { padding: 13px 18px; }
+.button { background: var(--you); color: #fff; font-weight: 800; font-size: 1.15rem; border-radius: 99px; padding: 14px 26px; line-height: 1.1; }
+.actions { text-align: right; }
+.brief p, .brief li { padding: 14px 18px; width: fit-content; max-width: 46rem; }
+.brief p + p, .brief p + ul { margin-top: 10px; }
+.brief section h2 { margin-bottom: 14px; }
+.brief ul { display: grid; gap: 10px; }
+figure { margin-block: 10px; padding: 6px; max-width: 54rem; }
+figure img { width: 100%; border-radius: 17px; }
+figure:has(img[src*="sample"]) { max-width: 38rem; }
+figcaption { padding: 12px 12px 10px; max-width: 46rem; font-size: 1rem; }
+.get .wrap { padding: 24px 22px 26px; }
+.get b { display: block; font-weight: 800; font-size: clamp(1.75rem, 3.6vw, 2.5rem); letter-spacing: -.025em; line-height: 1.08; margin-bottom: 8px; }
+.get p { max-width: 46rem; margin-bottom: 20px; } .get .button { background: #fff; color: var(--you); }
+.get :focus-visible { outline-color: #fff; }
+.run-details { margin-top: 24px; } .run-details .wrap { padding: 16px 18px; max-width: 34rem; }
+.run-details h2 { font-size: 1.35rem; margin: 0 0 8px; } .run-details p { margin-top: 10px; }
+
+@media (min-width: 900px) {
+  body { display: grid; grid-template-columns: 17rem minmax(0, 1fr); font-size: 1.125rem; background: linear-gradient(90deg, #fff 17rem, transparent 17rem) var(--bg); }
+  body > .thread { grid-column: 2; padding-inline: clamp(32px, 4vw, 72px); width: 100%; }
+  .side { grid-column: 1; grid-row: 1 / 3; align-self: start; position: sticky; top: 0; height: 100svh; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 24px; padding: 32px 24px; }
+  .name { font-size: 1.9rem; line-height: 1.02; letter-spacing: -.03em; }
+  .go { padding: 12px 18px; font-size: 1.1rem; }
+  .problem .side { display: block; } .crumbs a:first-child { display: block; font-size: 1.6rem; line-height: 1.08; font-weight: 800; letter-spacing: -.025em; } .crumbs span { margin: 0 6px 0 0; }
+  .opening { padding-top: 32px; gap: 18px; }
+  h1 { font-size: clamp(3.2rem, 5.4vw, 5.2rem); padding: 26px 40px 32px; border-radius: 44px 44px 10px 44px; }
+  .choices { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .choice p { padding: 22px 26px 20px; } .who { font-size: 1.7rem; } .what { font-size: 1.15rem; margin-top: 8px; }
+  .enroll { min-height: 64px; font-size: 1.3rem; }
+  .lede { max-width: 46rem; padding: 18px 26px; }
+  section, .brief { margin-top: 80px; }
+  .work { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; } .work h2 { grid-column: 1 / -1; }
+  .roles li:nth-child(even) { margin-left: 56px; }
+  .doing { margin-top: 16px; align-content: center; justify-items: start; }
+  .instructors ul { grid-template-columns: repeat(3, 1fr); }
+  .problem .opening { grid-template-columns: 1fr 1fr; align-items: start; } .problem h1 { grid-column: 2; grid-row: 1; } .problem .cartoon { grid-row: 1 / 4; grid-column: 1; } .problem .meta { justify-self: end; border-radius: 22px 22px 6px 22px; } .problem h1 { font-size: clamp(2.8rem, 4.4vw, 4.4rem); }
+}
